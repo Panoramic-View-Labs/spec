@@ -34,12 +34,16 @@ In conversation with the operator, surface four explicit facts for the target wo
 3. **Suspected blind spots:** Where do silent drops, manual retries, unowned waits, or conflicting interpretations happen today?
 4. **Explicit unknowns:** What parts of the system is the human unsure about? Record unknowns explicitly instead of guessing.
 
-### Step 2: Inspect the Discrete Implemented Path
-Read only the concrete code slices, routes, workers, SQL schemas, and state machines along that workflow path (using codebase search, `graphify query`, `groma`, or existing telemetry). Record:
+### Step 2: Inspect the Discrete Implemented Path Using Groma and Graphify
+Use structural graph and architecture tools before reading raw files one by one:
+- **Groma (`groma.md` C4 & Flow map):** Run `groma scan --plain`, `groma find <workflow>`, and `groma lint --plain` to surface containers, external systems, existing `flows`, and Conway fracture planes (where ownership crosses containers or external systems). During conversation, co-author candidate flows and directed edges via `groma draft` / `groma add flow`, then promote verified links with `groma accept` (and connect work items via `groma agent-instructions backlog`).
+- **Graphify (`graphify-out/graph.json` AST + semantic graph):** Run `graphify query "<workflow>" --dfs --seed <entry>` to trace discrete call paths, `graphify path "<CandidateIngress>" "<CandidateEgress>"` to verify whether an unbroken structural route exists, `graphify affected "<TransitionNode>"` to measure blast radius before changing shared code, and `graphify explain "<Node>"` to separate `EXTRACTED` (deterministic AST) facts from `INFERRED`/`AMBIGUOUS` edges.
+
+Record from those graphs and the underlying `file:line` slices:
 - Entry points (HTTP routes, CLI entrypoints, queue consumers, cron schedules, UI events)
 - State persistence writes (`UPDATE`/`INSERT` transitions, status enums, workflow ledgers)
 - Cross-process handoffs (job queues, webhooks, subprocess invocations, external APIs)
-- Exit points, cancellation paths, retry dead-letters, and exception handlers
+- Exit points, cancellation paths, timeouts, retry dead-letters, and exception handlers
 
 ### Step 3: Reconcile the Three Accounts (Find the Delta)
 Place the three accounts side by side:
@@ -116,11 +120,24 @@ Because pairing groups on `boundary_pair_id`, enforce these design rules when re
    If one outer `ingress` fans out across multiple distributed evaluators or services to reach an egress decision:
    - Keep **one outer `1:1` `pair_id`** for the overarching business intent (`journey.ingress` <-> `journey.egress | error`), owned by the coordinating boundary.
    - Spawn each distributed worker/branch with its own child `run_id` (`parent_run_id` set to the coordinator `run_id`), shared `correlation_id`, and its own `1:1` child `pair_id` (`branch.ingress` <-> `branch.egress | error`).
-   - Only when an architecture explicitly fuses many unrelated upstream signals into one aggregate quorum (`N:1` join) or splits one trigger into asynchronous independent completions (`1:N` scatter) should you model a documented compound ingress/egress mapping, recording the join key (`correlation_id` and expected quorum/branch rules) in the flow contract and Z3 invariant.
+   - Only when an architecture explicitly fuses many unrelated upstream signals into one aggregate quorum (`N:1` join, or batch dequeue) or splits one trigger into asynchronous independent completions (`1:N` scatter) should you model a documented compound ingress/egress mapping. Use **OpenTelemetry Span Links** alongside `panoramic.correlation.id` to link multiple upstream `(trace_id, span_id)` contexts into one batch/quorum span without overloading tree-only `traceparent`, and document the expected quorum/branch rules in the flow contract and Z3 invariant.
 
 ---
 
-## 5. Turning Sensemaking Into Grounded Recommendations and Mappings
+## 5. Classic Systems Patterns & State-of-the-Art Verification Extensions
+
+When deriving instrumentation and recommendations, pair Pavel's workflow model with these proven practices:
+
+1. **Conway Fracture Planes (Groma + Graphify Communities):** Cross-reference Groma container/external-system boundaries with Graphify community boundaries. Whenever execution crosses an ownership or container seam, nominate a `handoff` + `ingress` + `egress` boundary pair first.
+2. **Harel Statecharts & Mealy-vs-Moore Seam Discipline:** Distinguish guard evaluation from state commitment so an `egress` / `next ingress` emission fires strictly *after* the transactional commit or enqueue succeeds, preventing phantom transitions on rollback.
+3. **Timeout & Dead-Man Sweepers:** A hung distributed step should not leave `is_closed = false` indefinitely. Nominate an explicit deadline/sweeper edge emitting `boundary.role = "error"` (`error_code = "timeout"`) alongside cancellation interrupts.
+4. **Tail-Based Collector Sampling Guardrails:** Under high volume, head sampling drops rare silent failures. Configure collector tail-sampling policies to keep `100%` of `cohort = "control"`, `outcome != "ok"`, and open/unclosed boundary pairs while sampling steady happy paths.
+5. **Process Mining & Static-to-Runtime Drift Diff:** Compare authored `groma` flows and `graphify path` predictions against runtime `panoramic.observations` ordered by `(journey_id, run_id, observed_at)` (a Directly-Follows Graph / event log) to expose undocumented retries, skipped states, or dead branches.
+6. **Causal Ordering Beyond Wall Clocks:** Do not rely on wall-clock timestamps alone across distributed workers; pair timestamps with `panoramic.attempt`, monotonic step ordinals, and parent/correlation IDs to stay immune to clock skew.
+
+---
+
+## 6. Turning Sensemaking Into Grounded Recommendations and Mappings
 
 When an agent completes a sensemaking pass with the human, follow this concrete output contract:
 
