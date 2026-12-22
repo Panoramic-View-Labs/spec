@@ -1,0 +1,39 @@
+direction: down
+
+without: "Without Panoramic View (Disconnected Spans & Averages Alone)" {
+  style.fill: "#261b20"
+  style.stroke: "#e46876"
+
+  w_in: "Client Request\n(Cookie > 4 KB)"
+  w_drop: "Proxy / Middleware Drops Session\nReturns HTTP 200 (Fragmented Trace)" {
+    style.stroke: "#e46876"
+  }
+  w_mix: "Prod + Chaos Traffic Mixed\np95 Inflated · Blind Drop Masked" {
+    style.stroke: "#e46876"
+  }
+  w_wiki: "Stale Docs & War-Room Triage\n('HTTP 200 Looks Green')" {
+    style.stroke: "#e46876"
+  }
+
+  w_in -> w_drop -> w_mix -> w_wiki
+}
+
+with_pvl: "With Panoramic View (panoramic.* Seams, Cohorts & Proofs)" {
+  style.fill: "#182423"
+  style.stroke: "#7fb4ca"
+
+  p_in: "Ingress Boundary\njourney_id + pair_id + traceparent" {
+    style.stroke: "#7fb4ca"
+  }
+  p_open: "v_boundary_pairs Detects\nclosed = false (Silent Drop Exposed)" {
+    style.stroke: "#e6c384"
+  }
+  p_cohort: "v_cohort_calibration Isolates\noperational (29ms) vs. control (340ms)" {
+    style.stroke: "#7e9cd8"
+  }
+  p_proof: "panoramic verify z3 + Gate Stamp\nInvariant Guard Enforced Pre-Deploy" {
+    style.stroke: "#98bb6c"
+  }
+
+  p_in -> p_open -> p_cohort -> p_proof
+}
