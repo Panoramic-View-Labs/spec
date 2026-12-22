@@ -3,9 +3,13 @@ id: PVL-020
 title: >-
   Wire daily zdots/ztranscribe/media-pipeline OTLP and Git Gates telemetry into
   my PostgreSQL
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-22T21:21:28Z'
+updated_date: '2026-12-22T22:35:22Z'
+field_updated_at:
+  status: '2026-12-22T22:35:22.944Z'
+  content: '2026-12-22T22:35:22.944Z'
 labels:
   - wave4
   - dogfooding
@@ -20,6 +24,10 @@ ordinal: 19000
 workflow_history:
   - at: '2026-12-22T21:21:28Z'
     status: To Do
+  - at: '2026-12-22T22:35:22Z'
+    from: To Do
+    status: In Progress
+    checked: {ac: [1]}
 ---
 
 ## Description
@@ -30,7 +38,7 @@ Emit panoramic.journey.id and panoramic.cohort on daily zdots OTLP spans feeding
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Daily bare-metal OTel traces from local tools project continuously into my panoramic schema
+- [x] #1 Daily bare-metal OTel traces from local tools project continuously into my panoramic schema
 - [ ] #2 panoramic.v_gates_and_waits reports real execution vs wait duration over repo commits
 <!-- AC:END -->
 
@@ -40,3 +48,9 @@ Emit panoramic.journey.id and panoramic.cohort on daily zdots OTLP spans feeding
 - [ ] #2 Repo test and validation suite passes
 - [ ] #3 All related changes committed with signature
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC #1 live-verified via zdots@6ec24ff2 (traces/panoramic -> ~/.local/state/zsh/panoramic-traces.jsonl -> zdots-panoramic-ingest --otlp -> my panoramic.v_run_waterfall). AC #2 pending panoramic.gate.v1 support in panoramic ingest-pg.
+<!-- SECTION:NOTES:END -->
