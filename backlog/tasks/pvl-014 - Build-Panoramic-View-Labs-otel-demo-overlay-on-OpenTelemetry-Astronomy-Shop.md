@@ -4,6 +4,9 @@ title: Build panoramicviewlabs/otel-demo overlay on OpenTelemetry Astronomy Shop
 status: To Do
 assignee: []
 created_date: '2026-12-22T17:54:36Z'
+updated_date: '2026-12-22T20:29:54Z'
+field_updated_at:
+  content: '2026-12-22T20:29:54.905Z'
 labels:
   - wave4
   - showcase
@@ -15,6 +18,7 @@ dependencies:
   - PVL-007
   - PVL-008
   - PVL-012
+  - PVL-015
 priority: medium
 type: feature
 ordinal: 14000
