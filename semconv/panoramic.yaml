@@ -1,0 +1,102 @@
+# Panoramic View Semantic Conventions (`panoramic.*`)
+# OpenTelemetry-inspired attribute registry — single source of truth across
+# Go, TypeScript, Ruby, Python, Shell, and PostgreSQL.
+
+schema_version: "0.1.0"
+namespace: panoramic
+
+groups:
+  - id: panoramic.identity
+    brief: Durable workflow and work-item correlation attributes.
+    note: >
+      Must never be placed on OpenTelemetry metric or alert labels.
+      Allowed on spans, span events, structured JSONL logs, and ledger rows.
+    attributes:
+      - id: panoramic.journey.id
+        type: string
+        requirement_level: required
+        brief: Stable work-item or lifecycle identifier (asset, match, PR, ticket).
+        stability: experimental
+      - id: panoramic.run.id
+        type: string
+        requirement_level: required
+        brief: Single execution identifier within a journey.
+        stability: experimental
+      - id: panoramic.correlation.id
+        type: string
+        requirement_level: recommended
+        brief: Asynchronous handoff correlation key (distinct from OTel trace_id).
+        stability: experimental
+
+  - id: panoramic.workflow
+    brief: Low-cardinality workflow and cohort classifiers.
+    note: Safe for metric dimensions and alert grouping.
+    attributes:
+      - id: panoramic.workflow.id
+        type: string
+        requirement_level: required
+        brief: Logical workflow family identifier (e.g., media-publication, turn.action).
+        stability: experimental
+      - id: panoramic.flow.id
+        type: string
+        requirement_level: required
+        brief: Immutable versioned workflow contract identifier (e.g., media-enrichment.v1).
+        stability: experimental
+      - id: panoramic.cohort
+        type: string
+        requirement_level: required
+        brief: Execution cohort preventing synthetic/control runs from polluting operational baselines.
+        members:
+          - id: operational
+            value: operational
+            brief: Ordinary production/live execution.
+          - id: control
+            value: control
+            brief: Synthetic tracer, rehearsal, or calibration fixture run.
+        stability: experimental
+
+  - id: panoramic.boundary
+    brief: Paired ingress/egress/checkpoint/error boundary markers.
+    attributes:
+      - id: panoramic.boundary.pair_id
+        type: string
+        requirement_level: recommended
+        brief: Identifier linking matching ingress and egress/error markers.
+        stability: experimental
+      - id: panoramic.boundary.role
+        type: string
+        requirement_level: recommended
+        members:
+          - id: ingress
+            value: ingress
+          - id: egress
+            value: egress
+          - id: checkpoint
+            value: checkpoint
+          - id: error
+            value: error
+        stability: experimental
+      - id: panoramic.boundary.uri
+        type: string
+        requirement_level: opt_in
+        brief: Canonical surface URI (e.g., http://..., solid_queue://..., pg://...).
+        stability: experimental
+
+  - id: panoramic.gate
+    brief: Decision gates and human/agent Gates & Waits stamps.
+    attributes:
+      - id: panoramic.gate.id
+        type: string
+        requirement_level: recommended
+        brief: Stable flow-node gate identifier.
+        stability: experimental
+      - id: panoramic.gate.owner
+        type: string
+        requirement_level: opt_in
+        brief: Role owning wait/action at this gate.
+        stability: experimental
+      - id: panoramic.gate.outcome
+        type: string
+        requirement_level: recommended
+        brief: Explicit gate outcome (continued, held, deferred, failed).
+        stability: experimental
