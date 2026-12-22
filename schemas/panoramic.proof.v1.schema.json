@@ -25,7 +25,7 @@
     },
     "status": {
       "type": "string",
-      "enum": ["PROVED", "FAILED"]
+      "enum": ["PROVED", "FAILED", "SKIPPED"]
     },
     "reason": {
       "type": ["string", "null"]
@@ -75,7 +75,16 @@
         "properties": {
           "file": { "type": "string", "minLength": 1 },
           "path": { "type": "string", "minLength": 1 },
-          "expected": { "type": "string", "enum": ["sat", "unsat"] },
+          "expected": {
+            "oneOf": [
+              { "type": "string", "enum": ["sat", "unsat"] },
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "enum": ["sat", "unsat"] }
+              }
+            ]
+          },
           "verdicts": {
             "type": "array",
             "minItems": 1,
