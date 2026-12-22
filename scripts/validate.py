@@ -86,6 +86,8 @@ def validate_fixtures(schemas: dict[str, dict]) -> list[str]:
         errs = sorted(validator.iter_errors(instance), key=lambda e: list(e.path))
         for err in errs:
             errors.append(f"valid fixture {path.name} failed: {err.message}")
+        if path.name.startswith("panoramic.catalog.v1") and not errs:
+            errors.extend(validate_catalog_semantics(path.name, instance))
 
     for path in invalid_files:
         schema = schema_for_fixture(path, schemas)
@@ -95,6 +97,22 @@ def validate_fixtures(schemas: dict[str, dict]) -> list[str]:
         if not errs:
             errors.append(f"invalid fixture {path.name} unexpectedly passed validation")
 
+    return errors
+
+
+def validate_catalog_semantics(name: str, instance: dict) -> list[str]:
+    errors: list[str] = []
+    community_ids = {c["id"] for c in instance.get("communities", [])}
+    domain_ids = {d["id"] for d in instance.get("domains", [])}
+    for domain in instance.get("domains", []):
+        if domain["community_id"] not in community_ids:
+            errors.append(f"{name}: domain {domain['id']} references unknown community {domain['community_id']}")
+    for asset in instance.get("assets", []):
+        if asset["domain_id"] not in domain_ids:
+            errors.append(f"{name}: asset {asset['id']} references unknown domain {asset['domain_id']}")
+        for src in asset.get("sources", []):
+            if src["start_line"] > src["end_line"]:
+                errors.append(f"{name}: asset {asset['id']} has start_line > end_line in {src['path']}")
     return errors
 
 
@@ -113,6 +131,10 @@ def main() -> int:
     res = subprocess.run([sys.executable, str(ROOT / "scripts" / "generate.py"), "--check"], check=False)
     if res.returncode != 0:
         errors.append("generated files are stale (run scripts/generate.py)")
+
+    pkg = subprocess.run([sys.executable, str(ROOT / "scripts" / "package_release.py"), "--check"], check=False)
+    if pkg.returncode != 0:
+        errors.append("release packaging check failed")
 
     if errors:
         for err in errors:

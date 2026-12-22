@@ -1,0 +1,48 @@
+name: Release Semconv & Schemas
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Optional version override (defaults to tag or semconv schema_version)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install jsonschema pyyaml
+      - run: make validate
+      - name: Build release bundle
+        run: |
+          VER="${{ inputs.version || github.ref_name }}"
+          if [[ "$VER" == "main" || -z "$VER" ]]; then
+            python3 scripts/package_release.py --out-dir dist
+          else
+            python3 scripts/package_release.py --out-dir dist --version "$VER"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panoramic-spec-dist
+          path: dist/*.tar.gz
+      - name: Attach release bundle to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TARBALL="$(find dist -maxdepth 1 -name '*.tar.gz' | head -n1)"
+          DIR="${TARBALL%.tar.gz}"
+          gh release create "${GITHUB_REF_NAME}" "$TARBALL" "$DIR/checksums.sha256" "$DIR/manifest.json" \
+            --title "Panoramic View Spec ${GITHUB_REF_NAME}" \
+            --notes "Automated semantic conventions, Draft 2020-12 JSON Schemas, and generated multi-language constants." \
+            || gh release upload "${GITHUB_REF_NAME}" "$TARBALL" "$DIR/checksums.sha256" "$DIR/manifest.json" --clobber

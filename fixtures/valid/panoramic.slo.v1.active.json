@@ -1,0 +1,30 @@
+{
+  "schema_version": "panoramic.slo.v1",
+  "mode": "active",
+  "cohort": "operational",
+  "minimum_samples": 30,
+  "policies": [
+    {
+      "id": "ingest_raw_p95",
+      "version": 1,
+      "workflow_id": "zdots.ingest_media",
+      "flow_id": "zdots.ingest_media.v1",
+      "checkpoint_id": "ingest.stage.raw",
+      "metric": "checkpoint_duration_ms",
+      "aggregation": "p95",
+      "window_minutes": 60,
+      "target": 45000.0,
+      "alert": {
+        "enabled": true,
+        "severity": "warning",
+        "sustain_windows": 3,
+        "action": "dashboard_badge",
+        "labels": {
+          "panoramic.workflow.id": "zdots.ingest_media",
+          "panoramic.flow.id": "zdots.ingest_media.v1",
+          "panoramic.cohort": "operational"
+        }
+      }
+    }
+  ]
+}

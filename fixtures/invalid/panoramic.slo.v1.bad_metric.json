@@ -1,0 +1,16 @@
+{
+  "schema_version": "panoramic.slo.v1",
+  "mode": "calibration",
+  "cohort": "operational",
+  "minimum_samples": 0,
+  "policies": [
+    {
+      "id": "bad_metric",
+      "version": 1,
+      "workflow_id": "zdots.ingest_media",
+      "flow_id": "zdots.ingest_media.v1",
+      "metric": "arbitrary_cpu_percent",
+      "window_minutes": 60
+    }
+  ]
+}

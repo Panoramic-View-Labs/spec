@@ -1,0 +1,7 @@
+{
+  "schema_version": "panoramic.slo.v1",
+  "mode": "active",
+  "cohort": "control",
+  "minimum_samples": 1,
+  "policies": []
+}

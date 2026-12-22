@@ -1,0 +1,17 @@
+{
+  "schema_version": "panoramic.slo.v1",
+  "mode": "active",
+  "cohort": "operational",
+  "minimum_samples": 30,
+  "policies": [
+    {
+      "id": "missing_target",
+      "version": 1,
+      "workflow_id": "media-publication",
+      "flow_id": "media-enrichment.v1",
+      "metric": "checkpoint_duration_ms",
+      "window_minutes": 60,
+      "target": null
+    }
+  ]
+}

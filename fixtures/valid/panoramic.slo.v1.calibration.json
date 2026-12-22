@@ -1,0 +1,7 @@
+{
+  "schema_version": "panoramic.slo.v1",
+  "mode": "calibration",
+  "cohort": "operational",
+  "minimum_samples": 30,
+  "policies": []
+}

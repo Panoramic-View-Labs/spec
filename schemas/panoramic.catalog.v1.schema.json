@@ -4,7 +4,7 @@
   "title": "panoramic.catalog.v1",
   "description": "Curated inventory of systems, workflow contracts, gates, evidence stores, and source-line anchors.",
   "type": "object",
-  "additionalProperties": true,
+  "additionalProperties": false,
   "required": [
     "schema_version",
     "registry_id",
@@ -54,6 +54,7 @@
       "type": "array",
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": ["id", "name", "lifecycle"],
         "properties": {
           "id": { "type": "string", "minLength": 1 },
@@ -70,6 +71,7 @@
       "type": "array",
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": ["id", "community_id", "name", "domain_type", "lifecycle"],
         "properties": {
           "id": { "type": "string", "minLength": 1 },
@@ -87,6 +89,7 @@
       "type": "array",
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": ["id", "type", "name", "domain_id", "lifecycle", "sources"],
         "properties": {
           "id": { "type": "string", "minLength": 1 },
@@ -113,6 +116,7 @@
             "type": "array",
             "items": {
               "type": "object",
+              "additionalProperties": false,
               "required": ["repo", "path", "start_line", "end_line"],
               "properties": {
                 "repo": { "type": "string", "minLength": 1 },
