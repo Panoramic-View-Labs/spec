@@ -4,7 +4,7 @@ The core **Panoramic View Labs (`PVL`)** validation target is demonstrating how 
 
 ## Repivot: Value Goal Before Container Packaging
 
-`open-telemetry/opentelemetry-demo` (Astronomy Shop via `docker compose`) was previously explored as a showcase host (`PVL-014`). Because container runtimes and multi-gigabyte image fleets are incidental packaging—not the architectural value—**all container-requiring targets (`PVL-014`) are pinned** under `containers-pinned`, and the active showcase runs **100% bare-metal and zero-container** ([`examples/polyglot-journey`](../examples/polyglot-journey/run.sh), tracked as `PVL-016`).
+`open-telemetry/opentelemetry-demo` (Astronomy Shop via `docker compose`) was previously explored as a showcase host (`PVL-014`). Because container runtimes and multi-gigabyte image fleets are incidental packaging rather than the architectural value, **all container-requiring targets (`PVL-014`) are pinned** under `containers-pinned`, and the active showcase runs **100% bare-metal and zero-container** ([`examples/polyglot-journey`](../examples/polyglot-journey/run.sh), tracked as `PVL-016`).
 
 ## Concepts Demonstrated Beyond Standard OTel
 

@@ -1,5 +1,5 @@
 # Panoramic View Semantic Conventions (`panoramic.*`)
-# OpenTelemetry-inspired attribute registry — single source of truth across
+# OpenTelemetry-inspired attribute registry (single source of truth across
 # TypeScript, Go, Ruby, Python, Shell, and PostgreSQL.
 
 schema_version: "0.1.0"
