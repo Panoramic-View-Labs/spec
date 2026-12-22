@@ -1,0 +1,33 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: "127.0.0.1:4317"
+      http:
+        endpoint: "127.0.0.1:4318"
+
+processors:
+  batch:
+    timeout: 1s
+
+  # Enrich vanilla OpenTelemetry spans with Panoramic View semantics at the collector edge.
+  transform/panoramic_edge:
+    error_mode: ignore
+    trace_statements:
+      - context: span
+        statements:
+          - set(attributes["panoramic.cohort"], "operational") where attributes["panoramic.cohort"] == nil
+          - set(attributes["panoramic.cohort"], "control") where resource.attributes["deployment.environment.name"] == "canary" or attributes["synthetic.probe"] == true
+          - set(attributes["panoramic.boundary.role"], "ingress") where attributes["http.route"] != nil and attributes["panoramic.boundary.role"] == nil
+          - set(attributes["panoramic.outcome"], "error") where status.code == STATUS_CODE_ERROR and attributes["panoramic.outcome"] == nil
+
+exporters:
+  file:
+    path: "/tmp/panoramic-edge-traces.jsonl"
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [transform/panoramic_edge, batch]
+      exporters: [file]
