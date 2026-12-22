@@ -2,7 +2,7 @@ project_name: "Panoramic View Labs"
 backlog_data_version: "v2.0.2"
 default_status: "To Do"
 statuses: ["To Do", "In Progress", "Experimental", "Done"]
-labels: ["wave1", "wave2", "wave3", "wave4", "foundation", "sdk", "adoption", "showcase", "bug", "spike"]
+labels: ["wave1", "wave2", "wave3", "wave4", "wave5", "wave6", "foundation", "sdk", "adoption", "showcase", "bug", "spike"]
 definition_of_done:
   - "All acceptance criteria checked with evidence (command output, file path, or test result)"
   - "Repo test and validation suite passes"

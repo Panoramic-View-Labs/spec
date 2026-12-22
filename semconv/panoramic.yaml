@@ -317,3 +317,31 @@ groups:
         metric_label_allowed: false
         brief: Symbol or method name at the emitting call site.
         stability: experimental
+
+  - id: panoramic.causal_and_transition
+    brief: Monotonic causal ordering and shared state-transition ingress seams.
+    attributes:
+      - id: panoramic.causal.seq
+        type: int
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: Zero-based monotonic event ordinal within a run, immune to clock skew.
+        stability: experimental
+      - id: panoramic.transition.from_state
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: true
+        brief: Committed prior workflow state exited at a shared transition seam.
+        stability: experimental
+      - id: panoramic.transition.to_state
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: true
+        brief: Next workflow state entered atomically at the shared transition seam.
+        stability: experimental
+      - id: panoramic.transition.seam
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: true
+        brief: Commit boundary mode coupling exit and next-state ingress (post_commit, atomic_cas).
+        stability: experimental

@@ -44,29 +44,36 @@ const (
 	PanoramicCodeFilepath        = "panoramic.code.filepath"
 	PanoramicCodeLineno          = "panoramic.code.lineno"
 	PanoramicCodeFunction        = "panoramic.code.function"
+	PanoramicCausalSeq           = "panoramic.causal.seq"
+	PanoramicTransitionFromState = "panoramic.transition.from_state"
+	PanoramicTransitionToState   = "panoramic.transition.to_state"
+	PanoramicTransitionSeam      = "panoramic.transition.seam"
 )
 
 var MetricSafeAttributes = map[string]bool{
-	PanoramicWorkflowID:      true,
-	PanoramicFlowID:          true,
-	PanoramicSurfaceFlowID:   true,
-	PanoramicContractVersion: true,
-	PanoramicCohort:          true,
-	PanoramicActorKind:       true,
-	PanoramicTrigger:         true,
-	PanoramicFixtureKey:      true,
-	PanoramicCheckpointID:    true,
-	PanoramicStage:           true,
-	PanoramicComponent:       true,
-	PanoramicSurface:         true,
-	PanoramicOutcome:         true,
-	PanoramicBoundaryRole:    true,
-	PanoramicGateID:          true,
-	PanoramicGateRouteID:     true,
-	PanoramicGateDecision:    true,
-	PanoramicGateDisposition: true,
-	PanoramicGateReasonCode:  true,
-	PanoramicGateOwner:       true,
+	PanoramicWorkflowID:          true,
+	PanoramicFlowID:              true,
+	PanoramicSurfaceFlowID:       true,
+	PanoramicContractVersion:     true,
+	PanoramicCohort:              true,
+	PanoramicActorKind:           true,
+	PanoramicTrigger:             true,
+	PanoramicFixtureKey:          true,
+	PanoramicCheckpointID:        true,
+	PanoramicStage:               true,
+	PanoramicComponent:           true,
+	PanoramicSurface:             true,
+	PanoramicOutcome:             true,
+	PanoramicBoundaryRole:        true,
+	PanoramicGateID:              true,
+	PanoramicGateRouteID:         true,
+	PanoramicGateDecision:        true,
+	PanoramicGateDisposition:     true,
+	PanoramicGateReasonCode:      true,
+	PanoramicGateOwner:           true,
+	PanoramicTransitionFromState: true,
+	PanoramicTransitionToState:   true,
+	PanoramicTransitionSeam:      true,
 }
 
 const (

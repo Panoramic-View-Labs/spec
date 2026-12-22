@@ -7,8 +7,9 @@ PANORAMIC_BIN="${PANORAMIC_BIN:-$(command -v panoramic 2>/dev/null || printf '%s
 OTELCOL_BIN="${OTELCOL_BIN:-$(command -v otelcol-contrib 2>/dev/null || printf '%s/.local/bin/otelcol-contrib' "$HOME")}"
 
 if [[ -x "$OTELCOL_BIN" ]]; then
-  echo "==> [1/3] Validating OTel Collector OTTL config with $(basename "$OTELCOL_BIN")"
+  echo "==> [1/3] Validating OTel Collector OTTL & tail-sampling configs with $(basename "$OTELCOL_BIN")"
   "$OTELCOL_BIN" validate --config="file:${DIR}/otel-collector-edge.yaml"
+  "$OTELCOL_BIN" validate --config="file:${DIR}/otel-collector-tail.yaml"
 else
   echo "==> [1/3] Skipping otelcol-contrib validate (binary not found)"
 fi

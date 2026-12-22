@@ -38,6 +38,19 @@ wave4: "Wave 4: Portal, Native OTel & Polyglot Showcase" {
   pvl014: "PVL-014 [Pinned: Containers]\notel-demo: Astronomy Shop Compose"
 }
 
+wave5: "Wave 5: Causal Ordering, Fan-In/Out & Collector Guards" {
+  pvl023: "PVL-023 [Done]\nspec: causal_seq, transition seam, Span Links"
+  pvl024: "PVL-024 [To Do]\npanoramic-pg/go: sweeper + causal waterfall"
+  pvl025: "PVL-025 [Done]\nZero-SDK Collector: tail-based sampling"
+  pvl026: "PVL-026 [To Do]\nGroma + Graphify -> candidate catalog.v1"
+}
+
+wave6: "Wave 6: Process Mining & Series Proofs" {
+  pvl027: "PVL-027 [To Do]\npanoramic diff: static flows vs runtime DFG"
+  pvl028: "PVL-028 [To Do]\nDogfood Wave 5-6 across core apps"
+  pvl029: "PVL-029 [To Do]\n7-part article series & Season 2 labs"
+}
+
 # Cross-wave DAG edges
 wave1.pvl001 -> wave2.pvl005
 wave1.pvl001 -> wave2.pvl006
@@ -75,3 +88,14 @@ wave4.pvl016 -> wave4.pvl020
 wave4.pvl016 -> wave4.pvl021
 wave4.pvl017 -> wave4.pvl021
 wave4.pvl016 -> wave4.pvl014: "optional containers" {style.stroke-dash: 4}
+
+wave4.pvl019 -> wave5.pvl023
+wave5.pvl023 -> wave5.pvl024
+wave4.pvl019 -> wave5.pvl025
+wave5.pvl023 -> wave5.pvl026
+wave5.pvl024 -> wave6.pvl027
+wave5.pvl026 -> wave6.pvl027
+wave4.pvl020 -> wave6.pvl028
+wave5.pvl025 -> wave6.pvl028
+wave6.pvl027 -> wave6.pvl028
+wave6.pvl028 -> wave6.pvl029

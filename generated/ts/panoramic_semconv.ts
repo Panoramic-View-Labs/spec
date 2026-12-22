@@ -42,6 +42,10 @@ export const PANORAMIC_ATTR = {
   PANORAMIC_CODE_FILEPATH: 'panoramic.code.filepath',
   PANORAMIC_CODE_LINENO: 'panoramic.code.lineno',
   PANORAMIC_CODE_FUNCTION: 'panoramic.code.function',
+  PANORAMIC_CAUSAL_SEQ: 'panoramic.causal.seq',
+  PANORAMIC_TRANSITION_FROM_STATE: 'panoramic.transition.from_state',
+  PANORAMIC_TRANSITION_TO_STATE: 'panoramic.transition.to_state',
+  PANORAMIC_TRANSITION_SEAM: 'panoramic.transition.seam',
 } as const;
 
 export type PanoramicAttrKey = (typeof PANORAMIC_ATTR)[keyof typeof PANORAMIC_ATTR];
@@ -67,6 +71,9 @@ export const PANORAMIC_METRIC_SAFE_ATTRS = new Set<PanoramicAttrKey>([
   PANORAMIC_ATTR.PANORAMIC_GATE_DISPOSITION,
   PANORAMIC_ATTR.PANORAMIC_GATE_REASON_CODE,
   PANORAMIC_ATTR.PANORAMIC_GATE_OWNER,
+  PANORAMIC_ATTR.PANORAMIC_TRANSITION_FROM_STATE,
+  PANORAMIC_ATTR.PANORAMIC_TRANSITION_TO_STATE,
+  PANORAMIC_ATTR.PANORAMIC_TRANSITION_SEAM,
 ]);
 
 export type PanoramicCohort = 'operational' | 'control';

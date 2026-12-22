@@ -1,0 +1,52 @@
+{
+  "schema_version": "panoramic.event.v1",
+  "observation_id": "0194f1c0-0023-7000-8000-000000000001",
+  "observed_at": "2026-12-22T22:30:00Z",
+  "journey_id": "j-order-9841",
+  "run_id": "run-settlement-batch-1",
+  "correlation_id": "corr-quorum-settlement",
+  "parent_run_id": "run-order-ingress-1",
+  "workflow_id": "order.settlement",
+  "flow_id": "order-settlement.v1",
+  "cohort": "control",
+  "fixture_key": "causal-transition-span-links",
+  "checkpoint_id": "state.settlement_entered",
+  "stage": "settlement",
+  "component": "settlement-worker",
+  "surface": "job",
+  "attempt": 1,
+  "causal_seq": 3,
+  "outcome": "ok",
+  "boundary": {
+    "pair_id": "pair-settlement-state-2",
+    "role": "ingress",
+    "uri": "pg://orders/settlement"
+  },
+  "transition": {
+    "from_state": "risk_verified",
+    "to_state": "settlement_pending",
+    "seam": "post_commit"
+  },
+  "service": {
+    "name": "settlement-worker",
+    "namespace": "panoramicviewlabs",
+    "environment": "local"
+  },
+  "otel": {
+    "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+    "span_id": "00f067aa0ba902b7",
+    "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+    "links": [
+      {
+        "trace_id": "11111111111111111111111111111111",
+        "span_id": "1111111111111111",
+        "pair_id": "pair-risk-check-1"
+      },
+      {
+        "trace_id": "22222222222222222222222222222222",
+        "span_id": "2222222222222222",
+        "pair_id": "pair-ledger-lock-1"
+      }
+    ]
+  }
+}

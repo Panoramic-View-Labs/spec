@@ -1,0 +1,52 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: "127.0.0.1:4317"
+      http:
+        endpoint: "127.0.0.1:4318"
+
+processors:
+  # Retain 100% of synthetic control probes, errors, and open/non-ok seams while sampling steady happy traffic.
+  tail_sampling:
+    decision_wait: 5s
+    num_traces: 10000
+    expected_new_traces_per_sec: 100
+    policies:
+      - name: retain-control-cohort
+        type: string_attribute
+        string_attribute:
+          key: panoramic.cohort
+          values: ["control"]
+      - name: retain-error-status
+        type: status_code
+        status_code:
+          status_codes: [ERROR]
+      - name: retain-non-ok-outcomes
+        type: string_attribute
+        string_attribute:
+          key: panoramic.outcome
+          values: ["down", "held", "failed", "rejected", "error"]
+      - name: retain-boundary-errors
+        type: string_attribute
+        string_attribute:
+          key: panoramic.boundary.role
+          values: ["error"]
+      - name: sample-happy-operational
+        type: probabilistic
+        probabilistic:
+          sampling_percentage: 10
+
+  batch:
+    timeout: 1s
+
+exporters:
+  file:
+    path: "/tmp/panoramic-tail-traces.jsonl"
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [tail_sampling, batch]
+      exporters: [file]

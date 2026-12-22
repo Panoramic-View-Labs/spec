@@ -43,6 +43,10 @@ PANORAMIC_CODE_REVISION = "panoramic.code.revision"
 PANORAMIC_CODE_FILEPATH = "panoramic.code.filepath"
 PANORAMIC_CODE_LINENO = "panoramic.code.lineno"
 PANORAMIC_CODE_FUNCTION = "panoramic.code.function"
+PANORAMIC_CAUSAL_SEQ = "panoramic.causal.seq"
+PANORAMIC_TRANSITION_FROM_STATE = "panoramic.transition.from_state"
+PANORAMIC_TRANSITION_TO_STATE = "panoramic.transition.to_state"
+PANORAMIC_TRANSITION_SEAM = "panoramic.transition.seam"
 
 METRIC_SAFE_ATTRIBUTES: frozenset[str] = frozenset({
     PANORAMIC_WORKFLOW_ID,
@@ -65,6 +69,9 @@ METRIC_SAFE_ATTRIBUTES: frozenset[str] = frozenset({
     PANORAMIC_GATE_DISPOSITION,
     PANORAMIC_GATE_REASON_CODE,
     PANORAMIC_GATE_OWNER,
+    PANORAMIC_TRANSITION_FROM_STATE,
+    PANORAMIC_TRANSITION_TO_STATE,
+    PANORAMIC_TRANSITION_SEAM,
 })
 
 PanoramicCohort = Literal["operational", "control"]

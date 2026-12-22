@@ -45,7 +45,11 @@ module PanoramicView
       PANORAMIC_CODE_REVISION: "panoramic.code.revision",
       PANORAMIC_CODE_FILEPATH: "panoramic.code.filepath",
       PANORAMIC_CODE_LINENO: "panoramic.code.lineno",
-      PANORAMIC_CODE_FUNCTION: "panoramic.code.function"
+      PANORAMIC_CODE_FUNCTION: "panoramic.code.function",
+      PANORAMIC_CAUSAL_SEQ: "panoramic.causal.seq",
+      PANORAMIC_TRANSITION_FROM_STATE: "panoramic.transition.from_state",
+      PANORAMIC_TRANSITION_TO_STATE: "panoramic.transition.to_state",
+      PANORAMIC_TRANSITION_SEAM: "panoramic.transition.seam"
     }.freeze
 
     PANORAMIC_JOURNEY_ID = "panoramic.journey.id"
@@ -89,6 +93,10 @@ module PanoramicView
     PANORAMIC_CODE_FILEPATH = "panoramic.code.filepath"
     PANORAMIC_CODE_LINENO = "panoramic.code.lineno"
     PANORAMIC_CODE_FUNCTION = "panoramic.code.function"
+    PANORAMIC_CAUSAL_SEQ = "panoramic.causal.seq"
+    PANORAMIC_TRANSITION_FROM_STATE = "panoramic.transition.from_state"
+    PANORAMIC_TRANSITION_TO_STATE = "panoramic.transition.to_state"
+    PANORAMIC_TRANSITION_SEAM = "panoramic.transition.seam"
 
     METRIC_SAFE_ATTRIBUTES = [
       "panoramic.workflow.id",
@@ -110,7 +118,10 @@ module PanoramicView
       "panoramic.gate.decision",
       "panoramic.gate.disposition",
       "panoramic.gate.reason_code",
-      "panoramic.gate.owner"
+      "panoramic.gate.owner",
+      "panoramic.transition.from_state",
+      "panoramic.transition.to_state",
+      "panoramic.transition.seam"
     ].freeze
 
     PANORAMIC_COHORT_VALUES = %w[operational control].freeze

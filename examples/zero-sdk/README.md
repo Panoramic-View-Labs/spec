@@ -5,6 +5,7 @@ Everything in this directory uses **zero** `panoramic-*` SDK imports, relying on
 ## Files
 
 - `otel-collector-edge.yaml`: Collector-edge OTTL rules classifying `panoramic.cohort` (`operational` vs. `control`) and `panoramic.boundary.role` without touching app code.
+- `otel-collector-tail.yaml`: Collector tail-based sampling policy retaining `100%` of `control` probes, error outcomes, and error boundary markers while sampling happy traffic.
 - `curl_otlp.sh`: Pure `curl` + JSON OTLP trace span (`stdout` or `http://127.0.0.1:4318/v1/traces`).
 - `go_stdlib.go`: Go stdlib (`encoding/json`, `net/http`) OTLP span emitter.
 - `node_stdlib.mjs`: Node.js ESM (`crypto`, `fetch`) OTLP span emitter.
