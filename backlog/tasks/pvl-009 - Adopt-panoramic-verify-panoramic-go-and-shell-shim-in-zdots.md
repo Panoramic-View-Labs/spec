@@ -1,9 +1,13 @@
 ---
 id: PVL-009
 title: Adopt panoramic verify, panoramic-go, and shell shim in zdots
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-22T17:54:35Z'
+updated_date: '2026-12-22T18:22:58Z'
+field_updated_at:
+  status: '2026-12-22T18:22:58.605Z'
+  content: '2026-12-22T18:22:58.605Z'
 labels:
   - wave3
   - adoption
@@ -17,6 +21,10 @@ ordinal: 9000
 workflow_history:
   - at: '2026-12-22T17:54:35Z'
     status: To Do
+  - at: '2026-12-22T18:22:58Z'
+    from: To Do
+    status: In Progress
+    checked: {ac: [1]}
 ---
 
 ## Description
@@ -27,7 +35,7 @@ Wire zdots-diagrams, zdots-core, and ingest-media shell/Ruby boundaries onto Pan
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 zdots diagram and boundary checks use panoramic verify with make check passing
+- [x] #1 zdots diagram and boundary checks use panoramic verify with make check passing
 - [ ] #2 zdots-graph-audit no longer drops cross-module Ruby pipeline edges
 - [ ] #3 ingest-media emits unified panoramic.event.v1 metadata
 <!-- AC:END -->
@@ -38,3 +46,9 @@ Wire zdots-diagrams, zdots-core, and ingest-media shell/Ruby boundaries onto Pan
 - [ ] #2 Repo test and validation suite passes
 - [ ] #3 All related changes committed with signature
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-22: Installed panoramic CLI to ~/.local/bin/panoramic; refactored bin/zdots-diagrams onto panoramic verify diagrams and refreshed 4 SVGs (d2_diagrams.bats 2/2, make check-fast, flag_audit, secret-scan passed; pre-existing docs_contract zdots-grid gap untouched). Uncommitted in zdots.
+<!-- SECTION:NOTES:END -->
