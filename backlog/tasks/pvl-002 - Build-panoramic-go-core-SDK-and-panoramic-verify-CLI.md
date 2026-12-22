@@ -41,7 +41,7 @@ Implement thin Go SDK (Event, MetricLabels, Carrier, SlogHandler, FileSink/Write
 <!-- AC:BEGIN -->
 - [x] #1 go vet and go test -race pass including live JSON Schema validation against spec
 - [x] #2 panoramic verify z3 executes real z3 and emits panoramic.proof.v1 certificates
-- [x] #3 Signed initial SDK/CLI commit pushed to Panoramic-View-Labs/panoramic-go
+- [x] #3 Signed initial SDK/CLI commit pushed to panoramicviewlabs/panoramic-go
 <!-- AC:END -->
 
 ## Implementation Notes

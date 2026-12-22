@@ -28,12 +28,12 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Create Panoramic-View-Labs org repos, OTel-inspired panoramic.* semantic conventions, JSON Schemas (event/catalog/proof/gate v1), and multi-language codegen.
+Create panoramicviewlabs org repos, OTel-inspired panoramic.* semantic conventions, JSON Schemas (event/catalog/proof/gate v1), and multi-language codegen.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 Org and 8 private repos created and signed-pushed under Panoramic-View-Labs
+- [x] #1 Org and 8 private repos created and signed-pushed under panoramicviewlabs
 - [x] #2 semconv/panoramic.yaml and 4 JSON Schemas pass make validate
 - [x] #3 Generated constants syntax-checked for TS, Go, Ruby, Python, Shell, and Docs
 <!-- AC:END -->
@@ -41,5 +41,5 @@ Create Panoramic-View-Labs org repos, OTel-inspired panoramic.* semantic convent
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Initialized 8 private repos under Panoramic-View-Labs; landed semconv/panoramic.yaml, 4 Draft 2020-12 schemas, 5+2 fixtures, and 6 codegen targets in spec@60e27e1 (make validate passed).
+Initialized 8 private repos under panoramicviewlabs; landed semconv/panoramic.yaml, 4 Draft 2020-12 schemas, 5+2 fixtures, and 6 codegen targets in spec@60e27e1 (make validate passed).
 <!-- SECTION:FINAL_SUMMARY:END -->

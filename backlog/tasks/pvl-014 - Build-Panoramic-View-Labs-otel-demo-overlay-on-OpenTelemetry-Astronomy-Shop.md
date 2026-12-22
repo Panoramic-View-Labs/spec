@@ -1,6 +1,6 @@
 ---
 id: PVL-014
-title: Build Panoramic-View-Labs/otel-demo overlay on OpenTelemetry Astronomy Shop
+title: Build panoramicviewlabs/otel-demo overlay on OpenTelemetry Astronomy Shop
 status: To Do
 assignee: []
 created_date: '2026-12-22T17:54:36Z'

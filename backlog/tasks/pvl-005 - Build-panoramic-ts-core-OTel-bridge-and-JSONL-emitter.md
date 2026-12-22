@@ -29,7 +29,7 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Extract core TS/Node emitter from Phalanx Duel: @panoramic-view/core (generated semconv + typed boundaries), @panoramic-view/otel, @panoramic-view/jsonl, and HTTP/WS context propagation.
+Extract core TS/Node emitter from Phalanx Duel: @panoramicviewlabs/core (generated semconv + typed boundaries), @panoramicviewlabs/otel, @panoramicviewlabs/jsonl, and HTTP/WS context propagation.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -49,5 +49,5 @@ Extract core TS/Node emitter from Phalanx Duel: @panoramic-view/core (generated 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Shipped @panoramic-view/core (event, otel, jsonl, propagation, pair) in panoramic-ts@HEAD; 3/3 node --test specs + live spec schema validation + gitleaks passed.
+Shipped @panoramicviewlabs/core (event, otel, jsonl, propagation, pair) in panoramic-ts@HEAD; 3/3 node --test specs + live spec schema validation + gitleaks passed.
 <!-- SECTION:FINAL_SUMMARY:END -->

@@ -34,7 +34,7 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Wire zdots-diagrams, zdots-core, and ingest-media shell/Ruby boundaries onto Panoramic-View-Labs tools, and fix zdots-graph-audit cross-module Ruby call-edge verification.
+Wire zdots-diagrams, zdots-core, and ingest-media shell/Ruby boundaries onto panoramicviewlabs tools, and fix zdots-graph-audit cross-module Ruby call-edge verification.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

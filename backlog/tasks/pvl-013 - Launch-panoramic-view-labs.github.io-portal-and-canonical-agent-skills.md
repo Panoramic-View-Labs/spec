@@ -1,6 +1,6 @@
 ---
 id: PVL-013
-title: Launch panoramic-view-labs.github.io portal and canonical agent skills
+title: Launch panoramicviewlabs.github.io portal and canonical agent skills
 status: Done
 assignee: []
 created_date: '2026-12-22T17:54:35Z'
@@ -49,5 +49,5 @@ Publish generated semconv docs, Gates & Waits field guide, embedded panoramic-ui
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Built panoramic-view-labs.github.io with synthesized field experiments from just3ws.github.io and phalanxduel.github.io, live generated semconv & schemas, Gates & Waits guide, and embedded @panoramic-view/core/ui browser viewer; added canonical skills & verify_skills.py parity gate in spec.
+Built panoramicviewlabs.github.io with synthesized field experiments from just3ws.github.io and phalanxduel.github.io, live generated semconv & schemas, Gates & Waits guide, and embedded @panoramicviewlabs/core/ui browser viewer; added canonical skills & verify_skills.py parity gate in spec.
 <!-- SECTION:NOTES:END -->

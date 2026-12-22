@@ -1,6 +1,6 @@
 ---
 id: PVL-012
-title: Build @panoramic-view/ui portable 4D Orbit and Gates & Waits viewer
+title: Build @panoramicviewlabs/ui portable 4D Orbit and Gates & Waits viewer
 status: Done
 assignee: []
 created_date: '2026-12-22T17:54:35Z'
@@ -49,5 +49,5 @@ Consolidate panoramic-live-ui.html, /panoramic/orbit, and waterfall rendering in
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Shipped @panoramic-view/core/ui projections and static HTML viewer in panoramic-ts@b853195; 5/5 node --test specs and gitleaks passed.
+Shipped @panoramicviewlabs/core/ui projections and static HTML viewer in panoramic-ts@b853195; 5/5 node --test specs and gitleaks passed.
 <!-- SECTION:FINAL_SUMMARY:END -->

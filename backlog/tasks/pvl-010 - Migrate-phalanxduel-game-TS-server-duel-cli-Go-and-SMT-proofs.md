@@ -34,7 +34,7 @@ workflow_history:
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Replace local server/src/observability/panoramic.ts and verify-smt-proofs.mjs with @panoramic-view/* and panoramic verify; instrument clients/go/duel-cli with panoramic-go.
+Replace local server/src/observability/panoramic.ts and verify-smt-proofs.mjs with @panoramicviewlabs/* and panoramic verify; instrument clients/go/duel-cli with panoramic-go.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -54,11 +54,11 @@ Replace local server/src/observability/panoramic.ts and verify-smt-proofs.mjs wi
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-2026-12-22: Refactored Phalanx Duel server/src/observability/panoramic.ts onto @panoramic-view/core, clients/go/duel-cli onto panoramic-go, and scripts/ci/verify-smt-proofs.mjs onto panoramic verify z3 (check-go-clients.sh, server build+typecheck, vitest 6/6, eslint 0 errors, prettier, 8/8+1/1 Z3 passed). Uncommitted in phalanxduel/game.
+2026-12-22: Refactored Phalanx Duel server/src/observability/panoramic.ts onto @panoramicviewlabs/core, clients/go/duel-cli onto panoramic-go, and scripts/ci/verify-smt-proofs.mjs onto panoramic verify z3 (check-go-clients.sh, server build+typecheck, vitest 6/6, eslint 0 errors, prettier, 8/8+1/1 Z3 passed). Uncommitted in phalanxduel/game.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Refactored Phalanx Duel (server/src/observability/panoramic.ts -> @panoramic-view/core, clients/go/duel-cli -> panoramic-go, verify-smt-proofs.mjs -> panoramic verify z3) in phalanxduel/game@3329cfdc; verify:quick, check-go-clients.sh, vitest (6/6), and Z3 proofs passed.
+Refactored Phalanx Duel (server/src/observability/panoramic.ts -> @panoramicviewlabs/core, clients/go/duel-cli -> panoramic-go, verify-smt-proofs.mjs -> panoramic verify z3) in phalanxduel/game@3329cfdc; verify:quick, check-go-clients.sh, vitest (6/6), and Z3 proofs passed.
 <!-- SECTION:FINAL_SUMMARY:END -->
