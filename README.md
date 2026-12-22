@@ -1,6 +1,6 @@
 # Panoramic View Specification (`spec`)
 
-Canonical, language-neutral specification for **Panoramic View** across TypeScript, Go, Ruby, Python, Shell, and PostgreSQL.
+Canonical, language-neutral specification for **Panoramic View** across TypeScript, Go, Ruby, Python, Shell, and PostgreSQL—built as an open, concepts-first observability curriculum rooted in native OpenTelemetry, the **OpenTelemetry Working Group (OTel WG)**, **Geekfest@OMF**, and **Software Craftsmanship McHenry County (SCMC)** shared-learning traditions.
 
 ## Contents
 

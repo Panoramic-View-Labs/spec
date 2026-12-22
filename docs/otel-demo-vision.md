@@ -21,6 +21,10 @@ The core **Panoramic View Labs (`PVL`)** validation target is demonstrating how 
 6. **`Gates and Waits` (`panoramic.gate.v1`)**:
    Unify Z3 verification gates, approval waits, and policy dispositions with runtime telemetry in PostgreSQL and `@panoramicviewlabs/core/ui`.
 
+## Education & Shared Learning Mission (Why Native OTel & Bare-Metal First)
+
+This showcase directly reflects Mike Hall's enterprise **OpenTelemetry Working Group (OTel WG)**, **Geekfest@OMF** (49+ weekly teaching sessions), and **Software Craftsmanship McHenry County (SCMC)** practice: small, low-ceremony scratch demonstrations (`127.0.0.1:4318` OTLP spans, standard W3C `traceparent` headers, and open mental models) build cross-squad understanding and psychological safety far faster than heavy vendor agents or multi-gigabyte container infrastructure.
+
 ## Pinned Optional Container Variant (`PVL-014`)
 
 If a Docker/Compose environment is later provisioned, the same four runtime adapters (`checkout` Go, `payment`/`frontend` TS, `email` Ruby, `recommendation`/`load-generator` Python) and `otel-collector` projection rules can still mount onto upstream `open-telemetry/opentelemetry-demo` via a thin `docker-compose.override.yml` without changing any `spec` schemas or CLI contracts.
