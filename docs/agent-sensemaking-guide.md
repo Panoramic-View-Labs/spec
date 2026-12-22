@@ -1,0 +1,139 @@
+# Agent Integration & Sensemaking Guide for Pavel
+
+This guide explains how any AI coding agent or specialist persona across harnesses (**Antigravity (`agy`)**, **Codex CLI (`codex`)**, **Claude Code (`claude`)**, **Gemini CLI (`gm`)**, and **Oh-My-Pi (`zomp`)**) integrates with **Pavel** and applies **Panoramic View Labs (`PVL`)** sensemaking to a real software system.
+
+The goal is practical: turn collaborative conversations with the human operator and direct inspection of running systems into concrete, falsifiable **ingress**, **egress**, **interrupt/error**, and **state-transition** instrumentation candidates anchored to production code, schemas, and traces.
+
+---
+
+## 1. Connecting Named Agents to Pavel and PVL Tooling
+
+Whether operating as **Pavel** (the Panoramic View specialist agent) or as a collaborating persona (**System Cartographer**, **Aneta**, **Cook Ding**, **Commissar**), every harness shares the same contract layers:
+
+| Capability Layer | Where It Lives | How Agents Use It |
+|---|---|---|
+| **Behavioral & Role Skill** | `.agents/skills/panoramic-view/SKILL.md` (and global harness symlinks under `~/.claude/skills/`, `~/.codex/skills/`, `~/.gemini/skills/`) | Loads Pavel's read-only guardrails, sensemaking loop, pairing rules, and harness attribution conventions. |
+| **Open Contracts & Semconv** | `panoramicviewlabs/spec` (`semconv/panoramic.yaml`, `schemas/panoramic.*.v1.schema.json`) | Defines exact `panoramic.*` attributes, Draft 2020-12 envelopes, and `panoramic.catalog.v1` source-anchor schemas. |
+| **Knowledge & Recommendations** | `zdots-ctx` (`query`, `hydrate`, `add-lesson`, `recommend`) and MCP server `ctx-mcp` (`ctx_query`, `ctx_hydrate`, `ctx_recommendations`) | Hydrates prior architectural lessons and queries synthesized operational recommendations before proposing new changes. |
+| **Structured Friction Intake** | `zdots-issue --type error\|request\|friction --reporter <agent>` | Persists agent-discovered gaps to `operational_feedback` and `zdots` backlog tickets without silent drops. |
+| **Cross-Harness Continuity** | `~/.config/adots/handoffs/YYYY-MM-DD.md` + `panoramic gates stamp --owner <agent>` | Transfers active state between harnesses and records tool-verified gate timestamps (`panoramic.gate.v1`). |
+| **Empirical Verification** | `panoramic otel-project`, `panoramic ingest-pg`, `panoramic verify catalog\|z3\|diagrams` | Projects vanilla OTLP traces into PostgreSQL analytical views and checks anchors, invariants, and diagrams against code. |
+
+> **Retired surface note:** `zdots-bus` and `zdots-ctx bus-post` / `bus-read` were retired in `zdots` commit `1eca3643`. Agents coordinate asynchronously via `zdots-ctx`, `zdots-issue`, `backlog/`, and `~/.config/adots/handoffs/`.
+
+---
+
+## 2. The Human-Agent Sensemaking Loop
+
+Never start instrumentation by sprinkling spans randomly or renaming abstractions from memory. Run a four-step collaborative loop that keeps conversation and production reality locked together:
+
+### Step 1: Elicit the Human's Mental Model First
+In conversation with the operator, surface four explicit facts for the target workflow:
+1. **Actor and goal:** Who initiates the workflow (customer, operator, cron, webhook, agent) and what concrete outcome defines success?
+2. **Expected discrete path:** What stages does the stakeholder believe the request traverses from start to finish?
+3. **Suspected blind spots:** Where do silent drops, manual retries, unowned waits, or conflicting interpretations happen today?
+4. **Explicit unknowns:** What parts of the system is the human unsure about? Record unknowns explicitly instead of guessing.
+
+### Step 2: Inspect the Discrete Implemented Path
+Read only the concrete code slices, routes, workers, SQL schemas, and state machines along that workflow path (using codebase search, `graphify query`, `groma`, or existing telemetry). Record:
+- Entry points (HTTP routes, CLI entrypoints, queue consumers, cron schedules, UI events)
+- State persistence writes (`UPDATE`/`INSERT` transitions, status enums, workflow ledgers)
+- Cross-process handoffs (job queues, webhooks, subprocess invocations, external APIs)
+- Exit points, cancellation paths, retry dead-letters, and exception handlers
+
+### Step 3: Reconcile the Three Accounts (Find the Delta)
+Place the three accounts side by side:
+1. **Interested-party understanding** (from conversation)
+2. **Implemented domain model** (from `file:line` source and DB schema)
+3. **Observed runtime behavior** (from OTLP traces, logs, `panoramic.v_boundary_pairs`, or SQL tables)
+
+Every contradiction or missing link between these three becomes a high-value **candidate seam** for instrumentation or architectural repair.
+
+### Step 4: Derive Concrete Candidates and Correlate to Reality
+Every recommendation or mapping proposal generated from the conversation must cite exact production evidence (`repo`, `path`, `start_line..end_line`, SQL table/view, or live OTLP span name) so it can be audited in `panoramic.catalog.v1` (`panoramic verify catalog`) or proved via `panoramic otel-project`.
+
+---
+
+## 3. Identifying Candidate Ingress, Egress, Interrupts, and Shared State-Transition Seams
+
+When dissecting a discrete workflow, classify candidate instrumentation points into four structural roles from `panoramic.boundary.role`:
+
+| Candidate Role | Schema Mapping | What to Look For in Production Code |
+|---|---|---|
+| **Ingress (`ingress`)** | `boundary.role = "ingress"`, new or resumed `journey_id` / `run_id` | First validated entry into a bounded process or state (request validation, job dequeue/claim, state entry commit). |
+| **Egress (`egress`)** | `boundary.role = "egress"`, closes matching `pair_id` | Committed terminal outcome of that scope (HTTP commit, finalized ledger write, handoff acknowledgment, state completion). |
+| **Interrupt / Error (`error` or `gate` interrupt)** | `boundary.role = "error"` (or `gate.disposition` in `held \| deferred \| rejected \| failed`) | Non-happy exit where execution halts, times out, fails fail-closed, waits on human approval, or routes to dead-letter/retry. |
+| **Handoff (`handoff`)** | `boundary.role = "handoff"`, preserves `correlation_id` + `TRACEPARENT` | Asynchronous boundary transfer across threads, queues, webhooks, or subprocesses where parent execution returns before child execution finishes. |
+
+### The Shared Point: State Change Coupled to Next-State Ingress
+
+In stateful systems, transitions are not isolated voids between steps. The most reliable instrumentation seam in a discrete workflow is the **shared boundary where a state change commits and immediately initiates ingress into the next state**:
+
+```text
+  [State A active]
+        |
+        v  (validated transition commit / atomic DB write / accepted command)
+  +------------------------------------------------------------------+
+  | SHARED TRANSITION SEAM (carry journey_id, run_id, correlation_id)|
+  |  1. Close / transition State A (egress or handoff for pair A)    |
+  |  2. Open State B ingress (new pair B for State B -> Egress B)    |
+  +------------------------------------------------------------------+
+        |
+        +---> happy continuation -----> [State B active] ---> (egress B)
+        |
+        +---> interrupt / guard fail -> [Explicit Error / Held Gate]
+```
+
+**Why instrument the shared transition seam?**
+- **Zero blind gap between states:** If State A closes separately *before* State B starts, crashes in between vanish. Coupling State A's transition outcome directly to State B's `ingress` (inside the same validated transition handler or transaction post-commit seam) keeps the causal chain unbroken.
+- **Discrete alignment to one goal:** Multiple sub-steps inside a process can emit checkpoints under the same `journey_id`, while each major state span carries its own explicit `pair_id`.
+
+---
+
+## 4. Pairing Cardinality & Distributed Egress Rules
+
+Real distributed workflows rarely look like one simple function call:
+- **Multiple ingresses can enter the same process:** A media workflow might enter via web upload, watch-folder poll, or CLI backfill (`actor_kind = human | cron | cli`).
+- **Multiple egresses or interrupts can leave the same process:** A loan flow or pipeline stage might end in `approved`, `rejected`, `held`, or `failed`.
+- **An egress decision can be distributed:** Separate workers, policy validators, or external webhooks may determine when the process finishes.
+
+### The Core Pairing Rule (`v_boundary_pairs` Invariant)
+
+In `panoramic-pg` (`panoramic.v_boundary_pairs`), closure is evaluated strictly per `boundary_pair_id`:
+
+```sql
+BOOL_OR(b.boundary_role = 'ingress')
+AND BOOL_OR(b.boundary_role IN ('egress', 'error')) AS is_closed
+```
+
+Because pairing groups on `boundary_pair_id`, enforce these design rules when recommending candidate pairs:
+
+1. **Default goal: One `ingress` to one `egress` (or `error`) per `pair_id`.**
+   Do not reuse a single static `pair_id` across competing entry paths or unrelated exit branches. Each concrete execution instance of a bounded scope generates or derives a distinct `pair_id` so one `ingress` resolves to one `egress` or explicit `error`.
+2. **Multiple ingresses/egresses serving one goal share `journey_id`, not `pair_id`.**
+   Give the shared business lifecycle one stable `panoramic.journey.id`. Let each specific path (for example UI submit vs. retry enqueue) bind its own `(run_id, pair_id)` to its matching terminal `egress` or interrupt `error`.
+3. **Distributed decisions and complicated mappings isolate fan-out with nested runs:**
+   If one outer `ingress` fans out across multiple distributed evaluators or services to reach an egress decision:
+   - Keep **one outer `1:1` `pair_id`** for the overarching business intent (`journey.ingress` <-> `journey.egress | error`), owned by the coordinating boundary.
+   - Spawn each distributed worker/branch with its own child `run_id` (`parent_run_id` set to the coordinator `run_id`), shared `correlation_id`, and its own `1:1` child `pair_id` (`branch.ingress` <-> `branch.egress | error`).
+   - Only when an architecture explicitly fuses many unrelated upstream signals into one aggregate quorum (`N:1` join) or splits one trigger into asynchronous independent completions (`1:N` scatter) should you model a documented compound ingress/egress mapping, recording the join key (`correlation_id` and expected quorum/branch rules) in the flow contract and Z3 invariant.
+
+---
+
+## 5. Turning Sensemaking Into Grounded Recommendations and Mappings
+
+When an agent completes a sensemaking pass with the human, follow this concrete output contract:
+
+1. **Draft grounded `panoramic.catalog.v1` candidates (`lifecycle: "candidate"`):**
+   - Anchor every proposed `ingress`, `egress`, `error`, or `decision_gate` to real `repo`, `path`, `start_line`, and `end_line` values inspected in this session.
+   - Run `panoramic verify catalog` to verify every line range matches the checked-out revision (`reviewed_source_revision`).
+2. **Map discrete `pair_id` couplings and transition seams:**
+   - Show for each workflow slice: `Source Ingress` -> `Shared State-Transition Seam` -> `Candidate Egress / Interrupt Roles`, explicitly labeling `journey_id`, `run_id`, `pair_id`, `correlation_id`, and any nested `parent_run_id` fan-out.
+   - Highlight where existing code lacks an explicit closing `egress` or `error` (silent-drop candidates) or mixes `cohort=control` into `operational`.
+3. **Keep instrumentation additive and non-invasive first:**
+   - Prefer standard OpenTelemetry `panoramic.*` span attributes (`panoramic otel-project`, OTTL collector transform rules, or thin stdlib wrappers) before proposing invasive framework refactors.
+   - Check transition invariants with Z3 (`panoramic verify z3`) before modifying stateful code.
+4. **Persist validated insights across the toolchain:**
+   - File missing observability hooks or cross-repo blockers with `zdots-issue --type request|friction --reporter <agent>`.
+   - Record verified architectural mappings via `zdots-ctx add-lesson` / `add-methodology` and review `zdots-ctx recommend` (`ctx_recommendations` in `ctx-mcp`) so future agents across `agy`, `codex`, `claude`, `gm`, and `zomp` inherit the refined map.
+   - Summarize active open candidates and next verification commands in `~/.config/adots/handoffs/YYYY-MM-DD.md`.
