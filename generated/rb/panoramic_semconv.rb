@@ -29,6 +29,9 @@ module PanoramicView
       PANORAMIC_BOUNDARY_PAIR_ID: "panoramic.boundary.pair_id",
       PANORAMIC_BOUNDARY_ROLE: "panoramic.boundary.role",
       PANORAMIC_BOUNDARY_URI: "panoramic.boundary.uri",
+      PANORAMIC_INTERRUPT_KIND: "panoramic.interrupt.kind",
+      PANORAMIC_EXCEPTION_TYPE: "panoramic.exception.type",
+      PANORAMIC_EXCEPTION_SIGNATURE: "panoramic.exception.signature",
       PANORAMIC_GATE_ID: "panoramic.gate.id",
       PANORAMIC_GATE_ROUTE_ID: "panoramic.gate.route_id",
       PANORAMIC_GATE_DECISION: "panoramic.gate.decision",
@@ -76,6 +79,9 @@ module PanoramicView
     PANORAMIC_BOUNDARY_PAIR_ID = "panoramic.boundary.pair_id"
     PANORAMIC_BOUNDARY_ROLE = "panoramic.boundary.role"
     PANORAMIC_BOUNDARY_URI = "panoramic.boundary.uri"
+    PANORAMIC_INTERRUPT_KIND = "panoramic.interrupt.kind"
+    PANORAMIC_EXCEPTION_TYPE = "panoramic.exception.type"
+    PANORAMIC_EXCEPTION_SIGNATURE = "panoramic.exception.signature"
     PANORAMIC_GATE_ID = "panoramic.gate.id"
     PANORAMIC_GATE_ROUTE_ID = "panoramic.gate.route_id"
     PANORAMIC_GATE_DECISION = "panoramic.gate.decision"
@@ -113,6 +119,8 @@ module PanoramicView
       "panoramic.surface",
       "panoramic.outcome",
       "panoramic.boundary.role",
+      "panoramic.interrupt.kind",
+      "panoramic.exception.type",
       "panoramic.gate.id",
       "panoramic.gate.route_id",
       "panoramic.gate.decision",
@@ -125,7 +133,8 @@ module PanoramicView
     ].freeze
 
     PANORAMIC_COHORT_VALUES = %w[operational control].freeze
-    PANORAMIC_BOUNDARY_ROLE_VALUES = %w[ingress egress handoff gate checkpoint error].freeze
+    PANORAMIC_BOUNDARY_ROLE_VALUES = %w[ingress egress handoff gate checkpoint interrupt error].freeze
+    PANORAMIC_INTERRUPT_KIND_VALUES = %w[signal timeout backpressure human_cancel gate_hold].freeze
     PANORAMIC_GATE_DISPOSITION_VALUES = %w[continued held deferred rejected failed].freeze
   end
 end

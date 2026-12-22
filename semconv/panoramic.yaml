@@ -156,7 +156,7 @@ groups:
         stability: experimental
 
   - id: panoramic.boundary
-    brief: Paired ingress, egress, handoff, gate, checkpoint, and error boundary markers.
+    brief: Paired ingress, egress, handoff, gate, checkpoint, interrupt, and error boundary markers.
     attributes:
       - id: panoramic.boundary.pair_id
         type: string
@@ -180,6 +180,8 @@ groups:
             value: gate
           - id: checkpoint
             value: checkpoint
+          - id: interrupt
+            value: interrupt
           - id: error
             value: error
         stability: experimental
@@ -188,6 +190,35 @@ groups:
         requirement_level: opt_in
         metric_label_allowed: false
         brief: Canonical surface URI (http://..., solid_queue://..., pg://..., maildir://...).
+        stability: experimental
+      - id: panoramic.interrupt.kind
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: true
+        brief: Controlled interruption reason when a boundary yields or stops without fault.
+        members:
+          - id: signal
+            value: signal
+          - id: timeout
+            value: timeout
+          - id: backpressure
+            value: backpressure
+          - id: human_cancel
+            value: human_cancel
+          - id: gate_hold
+            value: gate_hold
+        stability: experimental
+      - id: panoramic.exception.type
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: true
+        brief: Unexpected runtime exception or panic class (distinct from anticipated domain errors).
+        stability: experimental
+      - id: panoramic.exception.signature
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: Normalized exception signature stripped of ephemeral PIDs, paths, and addresses.
         stability: experimental
 
   - id: panoramic.gate

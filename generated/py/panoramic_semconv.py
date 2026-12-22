@@ -26,6 +26,9 @@ PANORAMIC_OUTCOME = "panoramic.outcome"
 PANORAMIC_BOUNDARY_PAIR_ID = "panoramic.boundary.pair_id"
 PANORAMIC_BOUNDARY_ROLE = "panoramic.boundary.role"
 PANORAMIC_BOUNDARY_URI = "panoramic.boundary.uri"
+PANORAMIC_INTERRUPT_KIND = "panoramic.interrupt.kind"
+PANORAMIC_EXCEPTION_TYPE = "panoramic.exception.type"
+PANORAMIC_EXCEPTION_SIGNATURE = "panoramic.exception.signature"
 PANORAMIC_GATE_ID = "panoramic.gate.id"
 PANORAMIC_GATE_ROUTE_ID = "panoramic.gate.route_id"
 PANORAMIC_GATE_DECISION = "panoramic.gate.decision"
@@ -63,6 +66,8 @@ METRIC_SAFE_ATTRIBUTES: frozenset[str] = frozenset({
     PANORAMIC_SURFACE,
     PANORAMIC_OUTCOME,
     PANORAMIC_BOUNDARY_ROLE,
+    PANORAMIC_INTERRUPT_KIND,
+    PANORAMIC_EXCEPTION_TYPE,
     PANORAMIC_GATE_ID,
     PANORAMIC_GATE_ROUTE_ID,
     PANORAMIC_GATE_DECISION,
@@ -75,5 +80,6 @@ METRIC_SAFE_ATTRIBUTES: frozenset[str] = frozenset({
 })
 
 PanoramicCohort = Literal["operational", "control"]
-PanoramicBoundaryRole = Literal["ingress", "egress", "handoff", "gate", "checkpoint", "error"]
+PanoramicBoundaryRole = Literal["ingress", "egress", "handoff", "gate", "checkpoint", "interrupt", "error"]
+PanoramicInterruptKind = Literal["signal", "timeout", "backpressure", "human_cancel", "gate_hold"]
 PanoramicGateDisposition = Literal["continued", "held", "deferred", "rejected", "failed"]

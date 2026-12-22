@@ -27,6 +27,9 @@ const (
 	PanoramicBoundaryPairID      = "panoramic.boundary.pair_id"
 	PanoramicBoundaryRole        = "panoramic.boundary.role"
 	PanoramicBoundaryURI         = "panoramic.boundary.uri"
+	PanoramicInterruptKind       = "panoramic.interrupt.kind"
+	PanoramicExceptionType       = "panoramic.exception.type"
+	PanoramicExceptionSignature  = "panoramic.exception.signature"
 	PanoramicGateID              = "panoramic.gate.id"
 	PanoramicGateRouteID         = "panoramic.gate.route_id"
 	PanoramicGateDecision        = "panoramic.gate.decision"
@@ -65,6 +68,8 @@ var MetricSafeAttributes = map[string]bool{
 	PanoramicSurface:             true,
 	PanoramicOutcome:             true,
 	PanoramicBoundaryRole:        true,
+	PanoramicInterruptKind:       true,
+	PanoramicExceptionType:       true,
 	PanoramicGateID:              true,
 	PanoramicGateRouteID:         true,
 	PanoramicGateDecision:        true,
@@ -87,7 +92,16 @@ const (
 	PanoramicBoundaryRoleHandoff    = "handoff"
 	PanoramicBoundaryRoleGate       = "gate"
 	PanoramicBoundaryRoleCheckpoint = "checkpoint"
+	PanoramicBoundaryRoleInterrupt  = "interrupt"
 	PanoramicBoundaryRoleError      = "error"
+)
+
+const (
+	PanoramicInterruptKindSignal       = "signal"
+	PanoramicInterruptKindTimeout      = "timeout"
+	PanoramicInterruptKindBackpressure = "backpressure"
+	PanoramicInterruptKindHumanCancel  = "human_cancel"
+	PanoramicInterruptKindGateHold     = "gate_hold"
 )
 
 const (

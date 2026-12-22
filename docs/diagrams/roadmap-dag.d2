@@ -51,6 +51,14 @@ wave6: "Wave 6: Process Mining & Series Proofs" {
   pvl029: "PVL-029 [To Do]\n7-part article series & Season 2 labs"
 }
 
+wave7: "Wave 7: Local AI Datalake & Conformance" {
+  pvl030: "PVL-030 [Done]\nspec+pg: interrupt role, exception taxonomy, DuckDB/SQLite DDL"
+  pvl031: "PVL-031 [Done]\npanoramic-go: lossless OTLP pairing + terminal run status"
+  pvl032: "PVL-032 [Done]\nzdots-lake: typed DuckDB+SQLite post-scrub Parquet datalake"
+  pvl033: "PVL-033 [Done]\nLocal :11500/:11501 AI triage, dedupe & <2KB frontier briefs"
+  pvl034: "PVL-034 [Done]\nStatic Groma/Graphify <-> runtime DuckDB conformance diff"
+}
+
 # Cross-wave DAG edges
 wave1.pvl001 -> wave2.pvl005
 wave1.pvl001 -> wave2.pvl006
@@ -99,3 +107,14 @@ wave4.pvl020 -> wave6.pvl028
 wave5.pvl025 -> wave6.pvl028
 wave6.pvl027 -> wave6.pvl028
 wave6.pvl028 -> wave6.pvl029
+
+wave5.pvl023 -> wave7.pvl030
+wave7.pvl030 -> wave7.pvl031
+wave7.pvl030 -> wave7.pvl032
+wave7.pvl031 -> wave7.pvl032
+wave7.pvl032 -> wave7.pvl033
+wave7.pvl032 -> wave7.pvl034
+wave5.pvl026 -> wave7.pvl034
+wave7.pvl034 -> wave6.pvl027
+wave7.pvl033 -> wave6.pvl028
+wave7.pvl034 -> wave6.pvl028

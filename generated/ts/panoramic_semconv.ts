@@ -25,6 +25,9 @@ export const PANORAMIC_ATTR = {
   PANORAMIC_BOUNDARY_PAIR_ID: 'panoramic.boundary.pair_id',
   PANORAMIC_BOUNDARY_ROLE: 'panoramic.boundary.role',
   PANORAMIC_BOUNDARY_URI: 'panoramic.boundary.uri',
+  PANORAMIC_INTERRUPT_KIND: 'panoramic.interrupt.kind',
+  PANORAMIC_EXCEPTION_TYPE: 'panoramic.exception.type',
+  PANORAMIC_EXCEPTION_SIGNATURE: 'panoramic.exception.signature',
   PANORAMIC_GATE_ID: 'panoramic.gate.id',
   PANORAMIC_GATE_ROUTE_ID: 'panoramic.gate.route_id',
   PANORAMIC_GATE_DECISION: 'panoramic.gate.decision',
@@ -65,6 +68,8 @@ export const PANORAMIC_METRIC_SAFE_ATTRS = new Set<PanoramicAttrKey>([
   PANORAMIC_ATTR.PANORAMIC_SURFACE,
   PANORAMIC_ATTR.PANORAMIC_OUTCOME,
   PANORAMIC_ATTR.PANORAMIC_BOUNDARY_ROLE,
+  PANORAMIC_ATTR.PANORAMIC_INTERRUPT_KIND,
+  PANORAMIC_ATTR.PANORAMIC_EXCEPTION_TYPE,
   PANORAMIC_ATTR.PANORAMIC_GATE_ID,
   PANORAMIC_ATTR.PANORAMIC_GATE_ROUTE_ID,
   PANORAMIC_ATTR.PANORAMIC_GATE_DECISION,
@@ -77,5 +82,6 @@ export const PANORAMIC_METRIC_SAFE_ATTRS = new Set<PanoramicAttrKey>([
 ]);
 
 export type PanoramicCohort = 'operational' | 'control';
-export type PanoramicBoundaryRole = 'ingress' | 'egress' | 'handoff' | 'gate' | 'checkpoint' | 'error';
+export type PanoramicBoundaryRole = 'ingress' | 'egress' | 'handoff' | 'gate' | 'checkpoint' | 'interrupt' | 'error';
+export type PanoramicInterruptKind = 'signal' | 'timeout' | 'backpressure' | 'human_cancel' | 'gate_hold';
 export type PanoramicGateDisposition = 'continued' | 'held' | 'deferred' | 'rejected' | 'failed';
