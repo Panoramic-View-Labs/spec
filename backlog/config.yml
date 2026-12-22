@@ -1,0 +1,24 @@
+project_name: "Panoramic View Labs"
+backlog_data_version: "v2.0.2"
+default_status: "To Do"
+statuses: ["To Do", "In Progress", "Experimental", "Done"]
+labels: ["wave1", "wave2", "wave3", "wave4", "foundation", "sdk", "adoption", "showcase", "bug", "spike"]
+definition_of_done:
+  - "All acceptance criteria checked with evidence (command output, file path, or test result)"
+  - "Repo test and validation suite passes"
+  - "All related changes committed with signature"
+date_format: "yyyy-mm-dd"
+max_column_width: 20
+default_editor: '/opt/homebrew/bin/nvim'
+auto_open_browser: false
+default_port: 6420
+browser_hostname: "127.0.0.1"
+remote_operations: false
+auto_commit: false
+filesystem_only: false
+zero_padded_ids: 3
+bypass_git_hooks: false
+auto_assign_document_ids: true
+check_active_branches: true
+active_branch_days: 0
+task_prefix: "PVL"

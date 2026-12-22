@@ -1,0 +1,57 @@
+direction: down
+
+wave1: "Wave 1 — Shared Contracts & Core" {
+  pvl001: "PVL-001 [Done]\nspec: semconv, schemas, codegen"
+  pvl002: "PVL-002 [In Progress]\npanoramic-go: SDK + panoramic verify CLI"
+  pvl003: "PVL-003 [To Do]\nspec: panoramic.slo.v1 + release flow"
+  pvl004: "PVL-004 [To Do]\npanoramic-pg: DDL, triggers, SQL views"
+
+  pvl001 -> pvl002
+  pvl001 -> pvl003
+  pvl001 -> pvl004
+}
+
+wave2: "Wave 2 — Thin Language Adapters & Bridges" {
+  pvl005: "PVL-005 [To Do]\npanoramic-ts: core, OTel, JSONL"
+  pvl006: "PVL-006 [To Do]\npanoramic-rb: gem + Rails adapter"
+  pvl007: "PVL-007 [To Do]\npanoramic-py: contextvars + subprocess_env"
+  pvl008: "PVL-008 [To Do]\npanoramic-go: shell shim, gates, PG loader"
+}
+
+wave3: "Wave 3 — Platform Adoption & Viewer" {
+  pvl009: "PVL-009 [To Do]\nzdots: verify, CLI, graph audit fix"
+  pvl010: "PVL-010 [To Do]\nphalanxduel/game: TS, Go duel-cli, SMT"
+  pvl011: "PVL-011 [To Do]\nmedia-pipeline + ztranscribe"
+  pvl012: "PVL-012 [To Do]\n@panoramic-view/ui: 4D + waterfall"
+}
+
+wave4: "Wave 4 — Portal & OTel Demo Showcase" {
+  pvl013: "PVL-013 [To Do]\npanoramic-view-labs.github.io + skills"
+  pvl014: "PVL-014 [To Do]\notel-demo: Astronomy Shop overlay"
+}
+
+# Cross-wave DAG edges
+wave1.pvl001 -> wave2.pvl005
+wave1.pvl001 -> wave2.pvl006
+wave1.pvl004 -> wave2.pvl006
+wave1.pvl001 -> wave2.pvl007
+wave1.pvl002 -> wave2.pvl008
+wave1.pvl004 -> wave2.pvl008
+
+wave1.pvl002 -> wave3.pvl009
+wave2.pvl008 -> wave3.pvl009
+wave1.pvl002 -> wave3.pvl010
+wave2.pvl005 -> wave3.pvl010
+wave1.pvl002 -> wave3.pvl011
+wave2.pvl006 -> wave3.pvl011
+wave1.pvl001 -> wave3.pvl012
+wave2.pvl005 -> wave3.pvl012
+
+wave1.pvl003 -> wave4.pvl013
+wave3.pvl012 -> wave4.pvl013
+wave1.pvl004 -> wave4.pvl014
+wave2.pvl005 -> wave4.pvl014
+wave2.pvl006 -> wave4.pvl014
+wave2.pvl007 -> wave4.pvl014
+wave2.pvl008 -> wave4.pvl014
+wave3.pvl012 -> wave4.pvl014
