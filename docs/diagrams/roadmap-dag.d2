@@ -25,10 +25,11 @@ wave3: "Wave 3 — Platform Adoption & Viewer" {
   pvl012: "PVL-012 [Done]\n@panoramicviewlabs/core/ui: portable viewer"
 }
 
-wave4: "Wave 4 — Portal & OTel Demo Showcase" {
+wave4: "Wave 4 — Portal, Native OTel & Polyglot Showcase" {
   pvl013: "PVL-013 [Done]\npanoramicviewlabs.github.io + skills"
   pvl015: "PVL-015 [Done]\npanoramic-py, panoramic-pg & viewer synthesis"
-  pvl014: "PVL-014 [To Do]\notel-demo: Astronomy Shop overlay"
+  pvl016: "PVL-016 [Done]\nNative OTLP projection + polyglot showcase"
+  pvl014: "PVL-014 [Pinned: Containers]\notel-demo: Astronomy Shop Compose"
 }
 
 # Cross-wave DAG edges
@@ -51,10 +52,11 @@ wave2.pvl005 -> wave3.pvl012
 wave1.pvl003 -> wave4.pvl013
 wave3.pvl012 -> wave4.pvl013
 wave3.pvl009 -> wave4.pvl015
-wave1.pvl004 -> wave4.pvl014
-wave2.pvl005 -> wave4.pvl014
-wave2.pvl006 -> wave4.pvl014
-wave2.pvl007 -> wave4.pvl014
-wave2.pvl008 -> wave4.pvl014
-wave3.pvl012 -> wave4.pvl014
-wave4.pvl015 -> wave4.pvl014
+wave1.pvl004 -> wave4.pvl016
+wave2.pvl005 -> wave4.pvl016
+wave2.pvl006 -> wave4.pvl016
+wave2.pvl007 -> wave4.pvl016
+wave2.pvl008 -> wave4.pvl016
+wave3.pvl012 -> wave4.pvl016
+wave4.pvl015 -> wave4.pvl016
+wave4.pvl016 -> wave4.pvl014: "optional containers" {style.stroke-dash: 4}

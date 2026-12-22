@@ -4,12 +4,14 @@ title: Build panoramicviewlabs/otel-demo overlay on OpenTelemetry Astronomy Shop
 status: To Do
 assignee: []
 created_date: '2026-12-22T17:54:36Z'
-updated_date: '2026-12-22T20:29:54Z'
+updated_date: '2026-12-22T20:41:13Z'
 field_updated_at:
-  content: '2026-12-22T20:29:54.905Z'
+  content: '2026-12-22T20:41:13.350Z'
+  labels: '2026-12-22T20:41:13.350Z'
 labels:
   - wave4
   - showcase
+  - containers-pinned
 milestone: m-3
 dependencies:
   - PVL-004
@@ -21,7 +23,7 @@ dependencies:
   - PVL-015
 priority: medium
 type: feature
-ordinal: 14000
+ordinal: 99000
 workflow_history:
   - at: '2026-12-22T17:54:36Z'
     status: To Do
@@ -46,3 +48,9 @@ Create thin docker-compose overlay on open-telemetry/opentelemetry-demo instrume
 - [ ] #2 Repo test and validation suite passes
 - [ ] #3 All related changes committed with signature
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Pinned on optional Docker Compose upstream open-telemetry/opentelemetry-demo packaging. Core value goals repivoted to container-free PVL-016 (native OTLP projection + bare-metal polyglot showcase).
+<!-- SECTION:NOTES:END -->

@@ -1,29 +1,26 @@
-# Long-Term Showcase: OpenTelemetry Astronomy Shop Integration
+# Long-Term Showcase: Native OpenTelemetry & Polyglot Integration
 
-A primary long-term validation and demonstration target for **Panoramic View Labs (`PVL`)** is a thin integration overlay on the OpenTelemetry community Astronomy Shop Demo (`open-telemetry/opentelemetry-demo`).
+The core **Panoramic View Labs (`PVL`)** validation target is demonstrating how standard **OpenTelemetry** pipelines (`otel-collector`, W3C `traceparent`, OTLP `resourceSpans`, and Jaeger) unify with **Panoramic View** concepts across a **polyglot stack** (**Shell**, **Go**, **TypeScript/Node.js**, **Python**, **Ruby**, and **PostgreSQL**) plus formal verification (**Z3** and **D2**).
 
-## Why the OTel Demo Fits
+## Repivot: Value Goal Before Container Packaging
 
-The upstream demo already exercises a polyglot stack matching PVL's primary runtime targets—**Go** (`checkout`), **TypeScript/Node.js** (`payment`, `frontend`), **Ruby** (`email`), and **Python** (`recommendation`, `load-generator`)—alongside **Kafka**, **PostgreSQL**, **Flagd**, **OTel Collector**, **Jaeger**, **Prometheus**, and **Grafana**.
+`open-telemetry/opentelemetry-demo` (Astronomy Shop via `docker compose`) was previously explored as a showcase host (`PVL-014`). Because container runtimes and multi-gigabyte image fleets are incidental packaging—not the architectural value—**all container-requiring targets (`PVL-014`) are pinned** under `containers-pinned`, and the active showcase runs **100% bare-metal and zero-container** ([`examples/polyglot-journey`](../examples/polyglot-journey/run.sh), tracked as `PVL-016`).
 
 ## Concepts Demonstrated Beyond Standard OTel
 
 1. **Durable Journey Continuity (`panoramic.journey.id`, `run.id`, `correlation.id`)**:
-   Link checkout, async Kafka settlement, email dispatch, and later retry/reconciliation runs under one stable `journey_id` across trace boundaries.
+   Link shell gates, Go execution, TypeScript handoffs, Python enrichment, Ruby settlement, and async queues under one stable `journey_id` across process and trace boundaries.
 2. **Cohort-Isolated Calibration (`panoramic.cohort`)**:
-   Tag Python Locust `load-generator` traffic and `flagd` fault-injection runs (`paymentFailure`, etc.) with `cohort = "control"` and `fixture_key`, proving operationally that synthetic/chaos runs never pollute `operational` baselines.
+   Tag synthetic probes and chaos/fault-injection runs with `cohort = "control"` and `fixture_key`, proving operationally via `panoramic.v_cohort_calibration` and `@panoramicviewlabs/core/ui` that synthetic/fault runs never pollute `operational` baselines.
 3. **Boundary Pairs & Intersection Hubs (`panoramic.boundary.*`, `panoramic.catalog.v1`)**:
-   Map shared choke points (`kafka://orders`, `pg://accounting`, `grpc://checkout`) as explicit intersection hubs with paired `ingress` / `egress` / `handoff` / `error` markers.
-4. **OTel Collector Routing**:
-   Route spans and logs carrying `panoramic.journey.id` through standard OTel Collector pipelines into `panoramic-pg` (`panoramic.event.v1`) without forking upstream OTel Collector or upstream demo services.
-5. **Formal Verification & Cartography (`panoramic.proof.v1`)**:
-   Pair D2 architecture maps and catalog source-line anchors with Z3 `.smt2` invariants over the order/payment/shipping state machine.
+   Map shared choke points (`pg://my`, `otlp://127.0.0.1:4318`, `solid_queue://...`) as explicit intersection hubs with paired `ingress` / `egress` / `handoff` / `error` markers.
+4. **Native OTel Collector Projection (`panoramic otel-project`, `panoramic ingest-pg -otlp`)**:
+   Send vanilla OTLP spans carrying `panoramic.*` attributes through standard OTel Collector pipelines to **Jaeger** and `file` exporter JSONL, then project directly into `panoramic.event.v1` / `panoramic-pg` (`panoramic` schema) without custom SDK lock-in or collector forks.
+5. **Formal Verification & Cartography (`panoramic.proof.v1`, Z3 `.smt2`, D2)**:
+   Pair D2 topology maps and `catalog.v1` anchors with Z3 invariants checked via `panoramic verify z3`.
 6. **`Gates and Waits` (`panoramic.gate.v1`)**:
-   Connect fault detection, PR fixes, CI checks, and rollout gates on the same timeline.
+   Unify Z3 verification gates, approval waits, and policy dispositions with runtime telemetry in PostgreSQL and `@panoramicviewlabs/core/ui`.
 
-## Integration Shape
+## Pinned Optional Container Variant (`PVL-014`)
 
-Maintain a thin overlay repository (rather than a long-lived upstream fork) combining:
-- `docker-compose.override.yml` pinning the upstream demo images/services.
-- Minimal `panoramic-*` SDK instrumentation in the 4 target services (Go, TS, Ruby, Python).
-- `panoramic-pg` + `panoramic-ui` sidecars mounted beside Jaeger (`:16686`) and Grafana for direct side-by-side comparison.
+If a Docker/Compose environment is later provisioned, the same four runtime adapters (`checkout` Go, `payment`/`frontend` TS, `email` Ruby, `recommendation`/`load-generator` Python) and `otel-collector` projection rules can still mount onto upstream `open-telemetry/opentelemetry-demo` via a thin `docker-compose.override.yml` without changing any `spec` schemas or CLI contracts.
