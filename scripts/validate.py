@@ -136,6 +136,10 @@ def main() -> int:
     if pkg.returncode != 0:
         errors.append("release packaging check failed")
 
+    skills = subprocess.run([sys.executable, str(ROOT / "scripts" / "verify_skills.py")], check=False)
+    if skills.returncode != 0:
+        errors.append("canonical skills check failed")
+
     if errors:
         for err in errors:
             print(f"FAIL: {err}", file=sys.stderr)
