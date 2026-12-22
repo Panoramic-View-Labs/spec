@@ -1,6 +1,6 @@
 # Panoramic View Semantic Conventions (`panoramic.*`)
 # OpenTelemetry-inspired attribute registry — single source of truth across
-# Go, TypeScript, Ruby, Python, Shell, and PostgreSQL.
+# TypeScript, Go, Ruby, Python, Shell, and PostgreSQL.
 
 schema_version: "0.1.0"
 namespace: panoramic
@@ -9,43 +9,79 @@ groups:
   - id: panoramic.identity
     brief: Durable workflow and work-item correlation attributes.
     note: >
-      Must never be placed on OpenTelemetry metric or alert labels.
-      Allowed on spans, span events, structured JSONL logs, and ledger rows.
+      High-cardinality identifiers. Must NEVER be placed on OpenTelemetry metric
+      or alert labels; allowed only on spans, span events, JSONL logs, and ledger rows.
     attributes:
       - id: panoramic.journey.id
         type: string
         requirement_level: required
+        metric_label_allowed: false
         brief: Stable work-item or lifecycle identifier (asset, match, PR, ticket).
         stability: experimental
       - id: panoramic.run.id
         type: string
         requirement_level: required
+        metric_label_allowed: false
         brief: Single execution identifier within a journey.
         stability: experimental
       - id: panoramic.correlation.id
         type: string
         requirement_level: recommended
+        metric_label_allowed: false
         brief: Asynchronous handoff correlation key (distinct from OTel trace_id).
+        stability: experimental
+      - id: panoramic.parent_run.id
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: Optional parent run identifier when spawned by another run.
+        stability: experimental
+      - id: panoramic.baseline_run.id
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: Optional baseline run identifier for side-by-side comparison.
+        stability: experimental
+      - id: panoramic.observation.id
+        type: string
+        requirement_level: recommended
+        metric_label_allowed: false
+        brief: Unique identifier for a single emitted observation or boundary event.
         stability: experimental
 
   - id: panoramic.workflow
-    brief: Low-cardinality workflow and cohort classifiers.
-    note: Safe for metric dimensions and alert grouping.
+    brief: Low-cardinality workflow, contract, and cohort classifiers.
+    note: Safe for metric dimensions and alert grouping (except fixture_key/intent_id if unbounded).
     attributes:
       - id: panoramic.workflow.id
         type: string
         requirement_level: required
+        metric_label_allowed: true
         brief: Logical workflow family identifier (e.g., media-publication, turn.action).
         stability: experimental
       - id: panoramic.flow.id
         type: string
         requirement_level: required
+        metric_label_allowed: true
         brief: Immutable versioned workflow contract identifier (e.g., media-enrichment.v1).
+        stability: experimental
+      - id: panoramic.surface_flow.id
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: true
+        brief: Cross-cutting process surface emitting this run or boundary.
+        stability: experimental
+      - id: panoramic.contract.version
+        type: int
+        requirement_level: required
+        metric_label_allowed: true
+        brief: Integer version of the Panoramic evidence envelope contract.
         stability: experimental
       - id: panoramic.cohort
         type: string
         requirement_level: required
-        brief: Execution cohort preventing synthetic/control runs from polluting operational baselines.
+        metric_label_allowed: true
+        brief: Execution cohort isolating synthetic/control runs from operational baselines.
         members:
           - id: operational
             value: operational
@@ -54,23 +90,94 @@ groups:
             value: control
             brief: Synthetic tracer, rehearsal, or calibration fixture run.
         stability: experimental
+      - id: panoramic.intent.id
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: Declared intent identifier for the run.
+        stability: experimental
+      - id: panoramic.actor.kind
+        type: string
+        requirement_level: recommended
+        metric_label_allowed: true
+        brief: Initiating actor category (human, agent, cron, webhook, worker, cli).
+        stability: experimental
+      - id: panoramic.trigger
+        type: string
+        requirement_level: recommended
+        metric_label_allowed: true
+        brief: Bounded trigger category initiating the run.
+        stability: experimental
+      - id: panoramic.fixture.key
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: true
+        brief: Stable control fixture identifier when cohort=control.
+        stability: experimental
+
+  - id: panoramic.checkpoint
+    brief: Measurement seams and execution outcomes inside a run.
+    attributes:
+      - id: panoramic.checkpoint.id
+        type: string
+        requirement_level: required
+        metric_label_allowed: true
+        brief: Stable measurement seam identifier within a flow.
+        stability: experimental
+      - id: panoramic.stage
+        type: string
+        requirement_level: recommended
+        metric_label_allowed: true
+        brief: Workflow stage name.
+        stability: experimental
+      - id: panoramic.component
+        type: string
+        requirement_level: recommended
+        metric_label_allowed: true
+        brief: Emitting component or service module.
+        stability: experimental
+      - id: panoramic.surface
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: true
+        brief: Runtime surface category (http, job, cli, ws, db, subprocess).
+        stability: experimental
+      - id: panoramic.attempt
+        type: int
+        requirement_level: recommended
+        metric_label_allowed: false
+        brief: Positive attempt ordinal within a run and checkpoint.
+        stability: experimental
+      - id: panoramic.outcome
+        type: string
+        requirement_level: required
+        metric_label_allowed: true
+        brief: Observed checkpoint outcome (ok, up, down, held, failed, skipped).
+        stability: experimental
 
   - id: panoramic.boundary
-    brief: Paired ingress/egress/checkpoint/error boundary markers.
+    brief: Paired ingress, egress, handoff, gate, checkpoint, and error boundary markers.
     attributes:
       - id: panoramic.boundary.pair_id
         type: string
         requirement_level: recommended
-        brief: Identifier linking matching ingress and egress/error markers.
+        metric_label_allowed: false
+        brief: Identifier linking matching boundary markers across a seam.
         stability: experimental
       - id: panoramic.boundary.role
         type: string
         requirement_level: recommended
+        metric_label_allowed: true
+        brief: Structural role of the marker at the boundary.
         members:
           - id: ingress
             value: ingress
           - id: egress
             value: egress
+          - id: handoff
+            value: handoff
+          - id: gate
+            value: gate
           - id: checkpoint
             value: checkpoint
           - id: error
@@ -79,7 +186,8 @@ groups:
       - id: panoramic.boundary.uri
         type: string
         requirement_level: opt_in
-        brief: Canonical surface URI (e.g., http://..., solid_queue://..., pg://...).
+        metric_label_allowed: false
+        brief: Canonical surface URI (http://..., solid_queue://..., pg://..., maildir://...).
         stability: experimental
 
   - id: panoramic.gate
@@ -88,15 +196,124 @@ groups:
       - id: panoramic.gate.id
         type: string
         requirement_level: recommended
+        metric_label_allowed: true
         brief: Stable flow-node gate identifier.
+        stability: experimental
+      - id: panoramic.gate.route_id
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: true
+        brief: Branch or route identifier chosen at a gate.
+        stability: experimental
+      - id: panoramic.gate.decision
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: true
+        brief: Continue or offramp decision label.
+        stability: experimental
+      - id: panoramic.gate.disposition
+        type: string
+        requirement_level: recommended
+        metric_label_allowed: true
+        brief: Explicit gate disposition.
+        members:
+          - id: continued
+            value: continued
+          - id: held
+            value: held
+          - id: deferred
+            value: deferred
+          - id: rejected
+            value: rejected
+          - id: failed
+            value: failed
+        stability: experimental
+      - id: panoramic.gate.reason_code
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: true
+        brief: Bounded decision reason code.
         stability: experimental
       - id: panoramic.gate.owner
         type: string
         requirement_level: opt_in
-        brief: Role owning wait/action at this gate.
+        metric_label_allowed: true
+        brief: Role owning action or wait at this gate.
         stability: experimental
-      - id: panoramic.gate.outcome
+
+  - id: panoramic.timing
+    brief: Non-additive timing intervals in milliseconds.
+    note: >
+      Execution duration, queue wait, time since prior marker, and handoff latency
+      measure distinct intervals; never sum them as if disjoint.
+    attributes:
+      - id: panoramic.duration_ms
+        type: double
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: Checkpoint execution duration in milliseconds.
+        stability: experimental
+      - id: panoramic.queue_wait_ms
+        type: double
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: Queue wait measured at worker entry in milliseconds.
+        stability: experimental
+      - id: panoramic.time_since_previous_ms
+        type: double
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: Elapsed milliseconds since the immediately preceding marker in the run.
+        stability: experimental
+      - id: panoramic.handoff_latency_ms
+        type: double
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: Elapsed milliseconds across an asynchronous handoff seam.
+        stability: experimental
+
+  - id: panoramic.trace_bridge
+    brief: Interoperability fields linking durable Panoramic evidence to OpenTelemetry and source anchors.
+    attributes:
+      - id: panoramic.otel.trace_id
         type: string
-        requirement_level: recommended
-        brief: Explicit gate outcome (continued, held, deferred, failed).
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: Associated 32-hex OTel trace_id when a live trace is active.
+        stability: experimental
+      - id: panoramic.otel.span_id
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: Associated 16-hex OTel span_id when a live span is active.
+        stability: experimental
+      - id: panoramic.otel.traceparent
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: W3C traceparent header propagated across boundaries.
+        stability: experimental
+      - id: panoramic.code.revision
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: Git revision or build SHA active when the marker was emitted.
+        stability: experimental
+      - id: panoramic.code.filepath
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: Repository-relative path of the emitting call site.
+        stability: experimental
+      - id: panoramic.code.lineno
+        type: int
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: 1-indexed line number of the emitting call site.
+        stability: experimental
+      - id: panoramic.code.function
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: Symbol or method name at the emitting call site.
         stability: experimental

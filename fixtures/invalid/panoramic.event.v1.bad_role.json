@@ -1,0 +1,14 @@
+{
+  "schema_version": "panoramic.event.v1",
+  "observation_id": "0194f1c0-0004-7000-8000-000000000001",
+  "observed_at": "2026-12-22T17:03:00Z",
+  "journey_id": "j-1",
+  "run_id": "r-1",
+  "workflow_id": "wf",
+  "flow_id": "wf.v1",
+  "cohort": "operational",
+  "checkpoint_id": "cp-1",
+  "outcome": "ok",
+  "boundary": { "role": "sideways" },
+  "service": { "name": "test" }
+}

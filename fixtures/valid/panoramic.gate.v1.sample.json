@@ -1,0 +1,12 @@
+{
+  "schema_version": "panoramic.gate.v1",
+  "work_item_id": "PR-75",
+  "gate_id": "ci_green",
+  "owner_role": "maintainer",
+  "stamped_at": "2026-12-22T17:10:00Z",
+  "source_kind": "ci_run",
+  "source_ref": "51113740000",
+  "span_kind": "gate_work",
+  "duration_ms": 101000,
+  "wait_ms": 15000
+}

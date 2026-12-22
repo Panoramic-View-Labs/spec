@@ -1,0 +1,22 @@
+{
+  "schema_version": "panoramic.proof.v1",
+  "generated_at": "2026-12-22T16:41:42Z",
+  "status": "PROVED",
+  "reason": null,
+  "z3_version": "Z3 version 5.5.0 - 64 bit",
+  "git_head_sha": "9ce24db",
+  "proved_count": 1,
+  "total_count": 1,
+  "total_elapsed_ms": 9.64,
+  "theorems": [
+    {
+      "file": "02_fsm_termination_and_invariants.smt2",
+      "path": "docs/proofs/02_fsm_termination_and_invariants.smt2",
+      "expected": "unsat",
+      "verdicts": ["unsat"],
+      "passed": true,
+      "source_sha256": "4c423326ef6ef545af28e9d0828898770c3c89bd8032d1d4e154783b433ae106",
+      "elapsed_ms": 9.64
+    }
+  ]
+}

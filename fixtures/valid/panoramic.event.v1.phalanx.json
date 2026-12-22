@@ -1,0 +1,35 @@
+{
+  "schema_version": "panoramic.event.v1",
+  "observation_id": "0194f1c0-0002-7000-8000-000000000001",
+  "observed_at": "2026-12-22T17:01:00Z",
+  "journey_id": "match-0194f1c0-9999",
+  "run_id": "turn-0012",
+  "correlation_id": "ws-session-abc",
+  "workflow_id": "turn.action",
+  "flow_id": "phalanx-combat.v1",
+  "cohort": "control",
+  "fixture_key": "combat-reference-proof",
+  "checkpoint_id": "combat.resolution",
+  "stage": "combat",
+  "component": "phx-server",
+  "surface": "ws",
+  "attempt": 1,
+  "outcome": "up",
+  "boundary": {
+    "pair_id": "pair-ws-12",
+    "role": "egress",
+    "uri": "ws://match/match-0194f1c0-9999"
+  },
+  "timing": {
+    "duration_ms": 2.4
+  },
+  "service": {
+    "name": "phx-server",
+    "namespace": "phalanxduel",
+    "environment": "local"
+  },
+  "extensions": {
+    "sequence_number": 12,
+    "turn_hash": "8f3c1e"
+  }
+}
