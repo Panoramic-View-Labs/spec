@@ -52,7 +52,12 @@ module PanoramicView
       PANORAMIC_CAUSAL_SEQ: "panoramic.causal.seq",
       PANORAMIC_TRANSITION_FROM_STATE: "panoramic.transition.from_state",
       PANORAMIC_TRANSITION_TO_STATE: "panoramic.transition.to_state",
-      PANORAMIC_TRANSITION_SEAM: "panoramic.transition.seam"
+      PANORAMIC_TRANSITION_SEAM: "panoramic.transition.seam",
+      PANORAMIC_SAMPLING_POLICY: "panoramic.sampling.policy",
+      PANORAMIC_SAMPLING_EFFECTIVE_RATE: "panoramic.sampling.effective_rate",
+      PANORAMIC_SAMPLING_FOQA_MARGIN_MS: "panoramic.sampling.foqa_margin_ms",
+      PANORAMIC_FEATURE_FLAG_KEY: "panoramic.feature_flag.key",
+      PANORAMIC_FEATURE_FLAG_VARIANT: "panoramic.feature_flag.variant"
     }.freeze
 
     PANORAMIC_JOURNEY_ID = "panoramic.journey.id"
@@ -103,6 +108,11 @@ module PanoramicView
     PANORAMIC_TRANSITION_FROM_STATE = "panoramic.transition.from_state"
     PANORAMIC_TRANSITION_TO_STATE = "panoramic.transition.to_state"
     PANORAMIC_TRANSITION_SEAM = "panoramic.transition.seam"
+    PANORAMIC_SAMPLING_POLICY = "panoramic.sampling.policy"
+    PANORAMIC_SAMPLING_EFFECTIVE_RATE = "panoramic.sampling.effective_rate"
+    PANORAMIC_SAMPLING_FOQA_MARGIN_MS = "panoramic.sampling.foqa_margin_ms"
+    PANORAMIC_FEATURE_FLAG_KEY = "panoramic.feature_flag.key"
+    PANORAMIC_FEATURE_FLAG_VARIANT = "panoramic.feature_flag.variant"
 
     METRIC_SAFE_ATTRIBUTES = [
       "panoramic.workflow.id",
@@ -129,12 +139,16 @@ module PanoramicView
       "panoramic.gate.owner",
       "panoramic.transition.from_state",
       "panoramic.transition.to_state",
-      "panoramic.transition.seam"
+      "panoramic.transition.seam",
+      "panoramic.sampling.policy",
+      "panoramic.feature_flag.key",
+      "panoramic.feature_flag.variant"
     ].freeze
 
     PANORAMIC_COHORT_VALUES = %w[operational control].freeze
     PANORAMIC_BOUNDARY_ROLE_VALUES = %w[ingress egress handoff gate checkpoint interrupt error].freeze
     PANORAMIC_INTERRUPT_KIND_VALUES = %w[signal timeout backpressure human_cancel gate_hold].freeze
     PANORAMIC_GATE_DISPOSITION_VALUES = %w[continued held deferred rejected failed].freeze
+    PANORAMIC_SAMPLING_POLICY_VALUES = %w[head boundary_tail stratified_quota foqa_near_miss].freeze
   end
 end

@@ -1,0 +1,34 @@
+{
+  "schema_version": "panoramic.mapping.v1",
+  "workflow_id": "checkout.application",
+  "window": "24h",
+  "anchor_commit": "34befbf",
+  "cohort": "operational",
+  "feature_flag": {
+    "key": "checkout.v2",
+    "variant": "variant_b",
+    "stratified_min_spans_per_sec": 15
+  },
+  "wait_alert_threshold_ms": 250,
+  "pair_filter": "open_or_error",
+  "sampling_policy": {
+    "seam_errors_pct": 100,
+    "open_pairs_pct": 100,
+    "happy_path_pct": 5,
+    "mode": "boundary_bound_tail_sampling"
+  },
+  "boundaries": [
+    {
+      "system": "edge-gateway",
+      "layer": "L1",
+      "role": "ingress",
+      "propagate": ["traceparent", "panoramic.cohort", "feature_flag.checkout.v2"]
+    },
+    {
+      "system": "postgres-sink",
+      "layer": "L4",
+      "role": "egress",
+      "propagate": ["traceparent", "panoramic.cohort", "feature_flag.checkout.v2"]
+    }
+  ]
+}

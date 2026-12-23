@@ -376,3 +376,54 @@ groups:
         metric_label_allowed: true
         brief: Commit boundary mode coupling exit and next-state ingress (post_commit, atomic_cas).
         stability: experimental
+
+  - id: panoramic.sampling
+    brief: Seam-bound tail sampling policy and Horvitz-Thompson denominator preservation.
+    attributes:
+      - id: panoramic.sampling.policy
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: true
+        brief: Sampling retention rule applied to this journey or observation.
+        members:
+          - id: head
+            value: head
+            brief: Probabilistic entry sampling before outcome is known.
+          - id: boundary_tail
+            value: boundary_tail
+            brief: Outcome-aware tail retention keeping errors, open seams, and slow waits.
+          - id: stratified_quota
+            value: stratified_quota
+            brief: Per-variant minimum rate quota protecting rare feature-flag cohorts.
+          - id: foqa_near_miss
+            value: foqa_near_miss
+            brief: Margin-exceedance trigger retaining slow-wait near-misses despite HTTP 200.
+        stability: experimental
+      - id: panoramic.sampling.effective_rate
+        type: double
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: Inclusion probability in (0, 1] preserved for unbiased weighted denominators.
+        stability: experimental
+      - id: panoramic.sampling.foqa_margin_ms
+        type: double
+        requirement_level: opt_in
+        metric_label_allowed: false
+        brief: Remaining deadline margin before SLA breach triggering near-miss retention.
+        stability: experimental
+
+  - id: panoramic.feature_flag
+    brief: Feature-flag rollout identity propagated across async seams alongside cohort isolation.
+    attributes:
+      - id: panoramic.feature_flag.key
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: true
+        brief: Logical feature flag identifier active during the span or run.
+        stability: experimental
+      - id: panoramic.feature_flag.variant
+        type: string
+        requirement_level: opt_in
+        metric_label_allowed: true
+        brief: Evaluated flag variant propagated via baggage or panoramic carrier across queues.
+        stability: experimental

@@ -1,0 +1,23 @@
+{
+  "schema_version": "panoramic.mapping.v1",
+  "workflow_id": "checkout.application",
+  "window": "24h",
+  "anchor_commit": null,
+  "cohort": "operational",
+  "wait_alert_threshold_ms": 250,
+  "pair_filter": "open_or_error",
+  "sampling_policy": {
+    "seam_errors_pct": 100,
+    "open_pairs_pct": 100,
+    "happy_path_pct": 0,
+    "mode": "boundary_bound_tail_sampling"
+  },
+  "boundaries": [
+    {
+      "system": "edge-gateway",
+      "layer": "L1",
+      "role": "ingress",
+      "propagate": ["traceparent"]
+    }
+  ]
+}

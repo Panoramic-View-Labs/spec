@@ -50,6 +50,11 @@ PANORAMIC_CAUSAL_SEQ = "panoramic.causal.seq"
 PANORAMIC_TRANSITION_FROM_STATE = "panoramic.transition.from_state"
 PANORAMIC_TRANSITION_TO_STATE = "panoramic.transition.to_state"
 PANORAMIC_TRANSITION_SEAM = "panoramic.transition.seam"
+PANORAMIC_SAMPLING_POLICY = "panoramic.sampling.policy"
+PANORAMIC_SAMPLING_EFFECTIVE_RATE = "panoramic.sampling.effective_rate"
+PANORAMIC_SAMPLING_FOQA_MARGIN_MS = "panoramic.sampling.foqa_margin_ms"
+PANORAMIC_FEATURE_FLAG_KEY = "panoramic.feature_flag.key"
+PANORAMIC_FEATURE_FLAG_VARIANT = "panoramic.feature_flag.variant"
 
 METRIC_SAFE_ATTRIBUTES: frozenset[str] = frozenset({
     PANORAMIC_WORKFLOW_ID,
@@ -77,9 +82,13 @@ METRIC_SAFE_ATTRIBUTES: frozenset[str] = frozenset({
     PANORAMIC_TRANSITION_FROM_STATE,
     PANORAMIC_TRANSITION_TO_STATE,
     PANORAMIC_TRANSITION_SEAM,
+    PANORAMIC_SAMPLING_POLICY,
+    PANORAMIC_FEATURE_FLAG_KEY,
+    PANORAMIC_FEATURE_FLAG_VARIANT,
 })
 
 PanoramicCohort = Literal["operational", "control"]
 PanoramicBoundaryRole = Literal["ingress", "egress", "handoff", "gate", "checkpoint", "interrupt", "error"]
 PanoramicInterruptKind = Literal["signal", "timeout", "backpressure", "human_cancel", "gate_hold"]
 PanoramicGateDisposition = Literal["continued", "held", "deferred", "rejected", "failed"]
+PanoramicSamplingPolicy = Literal["head", "boundary_tail", "stratified_quota", "foqa_near_miss"]

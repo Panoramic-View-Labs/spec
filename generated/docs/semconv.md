@@ -113,3 +113,22 @@ Monotonic causal ordering and shared state-transition ingress seams.
 | `panoramic.transition.from_state` | `string` | `opt_in` | `yes` | Committed prior workflow state exited at a shared transition seam. |
 | `panoramic.transition.to_state` | `string` | `opt_in` | `yes` | Next workflow state entered atomically at the shared transition seam. |
 | `panoramic.transition.seam` | `string` | `opt_in` | `yes` | Commit boundary mode coupling exit and next-state ingress (post_commit, atomic_cas). |
+
+## `panoramic.sampling`
+
+Seam-bound tail sampling policy and Horvitz-Thompson denominator preservation.
+
+| Attribute | Type | Requirement | Metric Label Safe | Description |
+|---|---|---|---|---|
+| `panoramic.sampling.policy` | `string` | `opt_in` | `yes` | Sampling retention rule applied to this journey or observation. |
+| `panoramic.sampling.effective_rate` | `double` | `opt_in` | `no` | Inclusion probability in (0, 1] preserved for unbiased weighted denominators. |
+| `panoramic.sampling.foqa_margin_ms` | `double` | `opt_in` | `no` | Remaining deadline margin before SLA breach triggering near-miss retention. |
+
+## `panoramic.feature_flag`
+
+Feature-flag rollout identity propagated across async seams alongside cohort isolation.
+
+| Attribute | Type | Requirement | Metric Label Safe | Description |
+|---|---|---|---|---|
+| `panoramic.feature_flag.key` | `string` | `opt_in` | `yes` | Logical feature flag identifier active during the span or run. |
+| `panoramic.feature_flag.variant` | `string` | `opt_in` | `yes` | Evaluated flag variant propagated via baggage or panoramic carrier across queues. |

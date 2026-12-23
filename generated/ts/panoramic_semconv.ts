@@ -49,6 +49,11 @@ export const PANORAMIC_ATTR = {
   PANORAMIC_TRANSITION_FROM_STATE: 'panoramic.transition.from_state',
   PANORAMIC_TRANSITION_TO_STATE: 'panoramic.transition.to_state',
   PANORAMIC_TRANSITION_SEAM: 'panoramic.transition.seam',
+  PANORAMIC_SAMPLING_POLICY: 'panoramic.sampling.policy',
+  PANORAMIC_SAMPLING_EFFECTIVE_RATE: 'panoramic.sampling.effective_rate',
+  PANORAMIC_SAMPLING_FOQA_MARGIN_MS: 'panoramic.sampling.foqa_margin_ms',
+  PANORAMIC_FEATURE_FLAG_KEY: 'panoramic.feature_flag.key',
+  PANORAMIC_FEATURE_FLAG_VARIANT: 'panoramic.feature_flag.variant',
 } as const;
 
 export type PanoramicAttrKey = (typeof PANORAMIC_ATTR)[keyof typeof PANORAMIC_ATTR];
@@ -79,9 +84,13 @@ export const PANORAMIC_METRIC_SAFE_ATTRS = new Set<PanoramicAttrKey>([
   PANORAMIC_ATTR.PANORAMIC_TRANSITION_FROM_STATE,
   PANORAMIC_ATTR.PANORAMIC_TRANSITION_TO_STATE,
   PANORAMIC_ATTR.PANORAMIC_TRANSITION_SEAM,
+  PANORAMIC_ATTR.PANORAMIC_SAMPLING_POLICY,
+  PANORAMIC_ATTR.PANORAMIC_FEATURE_FLAG_KEY,
+  PANORAMIC_ATTR.PANORAMIC_FEATURE_FLAG_VARIANT,
 ]);
 
 export type PanoramicCohort = 'operational' | 'control';
 export type PanoramicBoundaryRole = 'ingress' | 'egress' | 'handoff' | 'gate' | 'checkpoint' | 'interrupt' | 'error';
 export type PanoramicInterruptKind = 'signal' | 'timeout' | 'backpressure' | 'human_cancel' | 'gate_hold';
 export type PanoramicGateDisposition = 'continued' | 'held' | 'deferred' | 'rejected' | 'failed';
+export type PanoramicSamplingPolicy = 'head' | 'boundary_tail' | 'stratified_quota' | 'foqa_near_miss';

@@ -1,0 +1,21 @@
+direction: right
+
+outer: "Outer Gear (L1 Edge, 1x)" {
+  entry: "HTTP Request\nflag=canary (10%)\nhead sample=1%"
+}
+
+seam: "Meshing Seam Probe" {
+  ingress: "Emit ingress + traceparent\npropagate panoramic.cohort\n+ feature_flag.variant"
+}
+
+inner: "Fast Inner Pinion (L2/L3, 24x)" {
+  fault: "Rare 4% Canary Drop\n& FOQA High wait_ms"
+}
+
+tail: "Collector / Postgres Tail" {
+  keep: "Retain 100%: errors, open=1,\nFOQA near-miss + stratified quota\nDownsample boring closed loops"
+}
+
+outer.entry -> seam.ingress: "0.10% blind if sampled here"
+seam.ingress -> inner.fault: "100% obligation carried"
+inner.fault -> tail.keep: "Exact denominator + NO DATA guard"
