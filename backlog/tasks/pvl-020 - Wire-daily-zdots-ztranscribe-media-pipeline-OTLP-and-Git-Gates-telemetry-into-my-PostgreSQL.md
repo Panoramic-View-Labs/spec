@@ -3,13 +3,13 @@ id: PVL-020
 title: >-
   Wire daily zdots/ztranscribe/media-pipeline OTLP and Git Gates telemetry into
   my PostgreSQL
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-22T21:21:28Z'
-updated_date: '2026-12-22T22:35:22Z'
+updated_date: '2026-12-23T14:13:56Z'
 field_updated_at:
-  status: '2026-12-22T22:35:22.944Z'
-  content: '2026-12-22T22:35:22.944Z'
+  status: '2026-12-23T14:13:56.946Z'
+  content: '2026-12-23T14:13:56.946Z'
 labels:
   - wave4
   - dogfooding
@@ -28,6 +28,10 @@ workflow_history:
     from: To Do
     status: In Progress
     checked: {ac: [1]}
+  - at: '2026-12-23T14:13:56Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [2]}
 ---
 
 ## Description
@@ -39,7 +43,7 @@ Emit panoramic.journey.id and panoramic.cohort on daily zdots OTLP spans feeding
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Daily bare-metal OTel traces from local tools project continuously into my panoramic schema
-- [ ] #2 panoramic.v_gates_and_waits reports real execution vs wait duration over repo commits
+- [x] #2 panoramic.v_gates_and_waits reports real execution vs wait duration over repo commits
 <!-- AC:END -->
 
 ## Definition of Done
