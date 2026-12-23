@@ -59,6 +59,13 @@ wave7: "Wave 7: Local AI Datalake & Conformance" {
   pvl034: "PVL-034 [Done]\nStatic Groma/Graphify <-> runtime DuckDB conformance diff"
 }
 
+wave8: "Wave 8: Split-Lens Portal, Media & Ecosystem Sync" {
+  pvl035: "PVL-035 [To Do]\nInteractive Split-Lens Trace Inspector preset in Live Viewer"
+  pvl036: "PVL-036 [To Do]\nAutomated Split-Lens OG cards & Ep 1-8 multi-format video"
+  pvl037: "PVL-037 [To Do]\nZero-PII Proof Lab & portal funnel telemetry in DuckDB"
+  pvl038: "PVL-038 [To Do]\nWave DAG & ecosystem release sync across spec, portal, zdots"
+}
+
 # Cross-wave DAG edges
 wave1.pvl001 -> wave2.pvl005
 wave1.pvl001 -> wave2.pvl006
@@ -118,3 +125,13 @@ wave5.pvl026 -> wave7.pvl034
 wave7.pvl034 -> wave6.pvl027
 wave7.pvl033 -> wave6.pvl028
 wave7.pvl034 -> wave6.pvl028
+
+wave4.pvl018 -> wave8.pvl035
+wave7.pvl031 -> wave8.pvl035
+wave4.pvl022 -> wave8.pvl036
+wave8.pvl035 -> wave8.pvl036
+wave7.pvl032 -> wave8.pvl037
+wave8.pvl035 -> wave8.pvl037
+wave7.pvl034 -> wave8.pvl038
+wave8.pvl036 -> wave8.pvl038
+wave8.pvl037 -> wave8.pvl038
