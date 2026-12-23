@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "registry_id": "panoramic-view",
+  "source_system_id": "media-pipeline",
+  "reviewed_source_revision": "0bc0600cf2a40fda60149ac31782753ccf90f9b3",
+  "source_revision_state": "published",
+  "communities": [
+    {
+      "id": "community/just3ws-systems",
+      "name": "just3ws Systems",
+      "lifecycle": "candidate"
+    }
+  ],
+  "domains": [
+    {
+      "id": "domain/media-operations",
+      "community_id": "community/just3ws-systems",
+      "name": "Media Operations",
+      "domain_type": "technology_inventory",
+      "lifecycle": "candidate"
+    }
+  ],
+  "assets": [
+    {
+      "id": "system/media-pipeline",
+      "type": "technology_asset",
+      "name": "Media Pipeline",
+      "domain_id": "domain/media-operations",
+      "lifecycle": "candidate",
+      "narrative": {
+        "stated_purpose": "Missing required promise field should fail validation."
+      },
+      "sources": [
+        {
+          "repo": "just3ws/media-pipeline",
+          "path": "app/services/panoramic_flow_pillar.rb",
+          "start_line": 3,
+          "end_line": 53
+        }
+      ]
+    }
+  ]
+}

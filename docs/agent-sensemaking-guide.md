@@ -45,13 +45,20 @@ Record from those graphs and the underlying `file:line` slices:
 - Cross-process handoffs (job queues, webhooks, subprocess invocations, external APIs)
 - Exit points, cancellation paths, timeouts, retry dead-letters, and exception handlers
 
-### Step 3: Reconcile the Three Accounts (Find the Delta)
-Place the three accounts side by side:
-1. **Interested-party understanding** (from conversation)
-2. **Implemented domain model** (from `file:line` source and DB schema)
-3. **Observed runtime behavior** (from OTLP traces, logs, `panoramic.v_boundary_pairs`, or SQL tables)
+### Step 3: Reconcile the Three Accounts + Narrative Tension (Find the Delta)
+Place three accounts side by side with the process's **stated narrative** (`panoramic.catalog.v1` `narrative` block or `panoramic.narrative.ref`):
+1. **Stated narrative (`stated_purpose`, `promise`, `consequence_if_broken`, `acceptable_interrupts`)**: Why this process exists for the human/business and what end-state it claims to guarantee.
+2. **Implemented domain model** (from `file:line` source and DB schema).
+3. **Observed runtime behavior** (from OTLP traces, logs, `panoramic.v_boundary_pairs`, or SQL tables).
 
-Every contradiction or missing link between these three becomes a high-value **candidate seam** for instrumentation or architectural repair.
+Never reduce an incident to isolated numbers when stated narrative and observed signal disagree. Evaluate the explicit **narrative tension** (`panoramic.narrative.tension`):
+- **`aligned`**: Observed runtime closure satisfies `promise` within documented bounds.
+- **`broken_promise`**: External status looks nominal (`HTTP 200`, `open=1` silent drop, or swallowed error) while violating the stated workflow guarantee.
+- **`unaccounted_delay`**: Work eventually finishes, yet `wait_ms` stalls outside `acceptable_interrupts`.
+- **`silent_drift`**: Runtime executes branches or outcomes not mentioned by `narrative`.
+- **`stale_narrative`**: Code and Z3 specs evolved intentionally while the human-stated narrative documentation remained out of date.
+
+Every contradiction between what the process says it exists to do and what the observed signal proves becomes both a candidate instrumentation seam and a structured **agent-human dialogue question**.
 
 ### Step 4: Derive Concrete Candidates and Correlate to Reality
 Every recommendation or mapping proposal generated from the conversation must cite exact production evidence (`repo`, `path`, `start_line..end_line`, SQL table/view, or live OTLP span name) so it can be audited in `panoramic.catalog.v1` (`panoramic verify catalog`) or proved via `panoramic otel-project`.

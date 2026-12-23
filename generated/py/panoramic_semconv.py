@@ -55,6 +55,8 @@ PANORAMIC_SAMPLING_EFFECTIVE_RATE = "panoramic.sampling.effective_rate"
 PANORAMIC_SAMPLING_FOQA_MARGIN_MS = "panoramic.sampling.foqa_margin_ms"
 PANORAMIC_FEATURE_FLAG_KEY = "panoramic.feature_flag.key"
 PANORAMIC_FEATURE_FLAG_VARIANT = "panoramic.feature_flag.variant"
+PANORAMIC_NARRATIVE_REF = "panoramic.narrative.ref"
+PANORAMIC_NARRATIVE_TENSION = "panoramic.narrative.tension"
 
 METRIC_SAFE_ATTRIBUTES: frozenset[str] = frozenset({
     PANORAMIC_WORKFLOW_ID,
@@ -85,6 +87,7 @@ METRIC_SAFE_ATTRIBUTES: frozenset[str] = frozenset({
     PANORAMIC_SAMPLING_POLICY,
     PANORAMIC_FEATURE_FLAG_KEY,
     PANORAMIC_FEATURE_FLAG_VARIANT,
+    PANORAMIC_NARRATIVE_TENSION,
 })
 
 PanoramicCohort = Literal["operational", "control"]
@@ -92,3 +95,4 @@ PanoramicBoundaryRole = Literal["ingress", "egress", "handoff", "gate", "checkpo
 PanoramicInterruptKind = Literal["signal", "timeout", "backpressure", "human_cancel", "gate_hold"]
 PanoramicGateDisposition = Literal["continued", "held", "deferred", "rejected", "failed"]
 PanoramicSamplingPolicy = Literal["head", "boundary_tail", "stratified_quota", "foqa_near_miss"]
+PanoramicNarrativeTension = Literal["aligned", "broken_promise", "unaccounted_delay", "silent_drift", "stale_narrative", "unknown"]

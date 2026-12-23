@@ -56,6 +56,8 @@ const (
 	PanoramicSamplingFoqaMarginMs  = "panoramic.sampling.foqa_margin_ms"
 	PanoramicFeatureFlagKey        = "panoramic.feature_flag.key"
 	PanoramicFeatureFlagVariant    = "panoramic.feature_flag.variant"
+	PanoramicNarrativeRef          = "panoramic.narrative.ref"
+	PanoramicNarrativeTension      = "panoramic.narrative.tension"
 )
 
 var MetricSafeAttributes = map[string]bool{
@@ -87,6 +89,7 @@ var MetricSafeAttributes = map[string]bool{
 	PanoramicSamplingPolicy:      true,
 	PanoramicFeatureFlagKey:      true,
 	PanoramicFeatureFlagVariant:  true,
+	PanoramicNarrativeTension:    true,
 }
 
 const (
@@ -125,4 +128,13 @@ const (
 	PanoramicSamplingPolicyBoundaryTail    = "boundary_tail"
 	PanoramicSamplingPolicyStratifiedQuota = "stratified_quota"
 	PanoramicSamplingPolicyFoqaNearMiss    = "foqa_near_miss"
+)
+
+const (
+	PanoramicNarrativeTensionAligned          = "aligned"
+	PanoramicNarrativeTensionBrokenPromise    = "broken_promise"
+	PanoramicNarrativeTensionUnaccountedDelay = "unaccounted_delay"
+	PanoramicNarrativeTensionSilentDrift      = "silent_drift"
+	PanoramicNarrativeTensionStaleNarrative   = "stale_narrative"
+	PanoramicNarrativeTensionUnknown          = "unknown"
 )

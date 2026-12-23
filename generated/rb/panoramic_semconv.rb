@@ -57,7 +57,9 @@ module PanoramicView
       PANORAMIC_SAMPLING_EFFECTIVE_RATE: "panoramic.sampling.effective_rate",
       PANORAMIC_SAMPLING_FOQA_MARGIN_MS: "panoramic.sampling.foqa_margin_ms",
       PANORAMIC_FEATURE_FLAG_KEY: "panoramic.feature_flag.key",
-      PANORAMIC_FEATURE_FLAG_VARIANT: "panoramic.feature_flag.variant"
+      PANORAMIC_FEATURE_FLAG_VARIANT: "panoramic.feature_flag.variant",
+      PANORAMIC_NARRATIVE_REF: "panoramic.narrative.ref",
+      PANORAMIC_NARRATIVE_TENSION: "panoramic.narrative.tension"
     }.freeze
 
     PANORAMIC_JOURNEY_ID = "panoramic.journey.id"
@@ -113,6 +115,8 @@ module PanoramicView
     PANORAMIC_SAMPLING_FOQA_MARGIN_MS = "panoramic.sampling.foqa_margin_ms"
     PANORAMIC_FEATURE_FLAG_KEY = "panoramic.feature_flag.key"
     PANORAMIC_FEATURE_FLAG_VARIANT = "panoramic.feature_flag.variant"
+    PANORAMIC_NARRATIVE_REF = "panoramic.narrative.ref"
+    PANORAMIC_NARRATIVE_TENSION = "panoramic.narrative.tension"
 
     METRIC_SAFE_ATTRIBUTES = [
       "panoramic.workflow.id",
@@ -142,7 +146,8 @@ module PanoramicView
       "panoramic.transition.seam",
       "panoramic.sampling.policy",
       "panoramic.feature_flag.key",
-      "panoramic.feature_flag.variant"
+      "panoramic.feature_flag.variant",
+      "panoramic.narrative.tension"
     ].freeze
 
     PANORAMIC_COHORT_VALUES = %w[operational control].freeze
@@ -150,5 +155,6 @@ module PanoramicView
     PANORAMIC_INTERRUPT_KIND_VALUES = %w[signal timeout backpressure human_cancel gate_hold].freeze
     PANORAMIC_GATE_DISPOSITION_VALUES = %w[continued held deferred rejected failed].freeze
     PANORAMIC_SAMPLING_POLICY_VALUES = %w[head boundary_tail stratified_quota foqa_near_miss].freeze
+    PANORAMIC_NARRATIVE_TENSION_VALUES = %w[aligned broken_promise unaccounted_delay silent_drift stale_narrative unknown].freeze
   end
 end

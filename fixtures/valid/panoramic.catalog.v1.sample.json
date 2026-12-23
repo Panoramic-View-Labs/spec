@@ -29,6 +29,15 @@
       "name": "Media Pipeline",
       "domain_id": "domain/media-operations",
       "lifecycle": "candidate",
+      "narrative": {
+        "narrative_id": "narrative/media-pipeline-ingest-to-publish",
+        "stated_purpose": "Turn raw video or audio recordings into verified transcripts, distilled lessons, and published clips without losing assets across background queues.",
+        "promise": "Every accepted intake asset closes its ingest-to-publish boundary pair cleanly or emits an explicit quarantine/error record with actionable stage context.",
+        "consequence_if_broken": "Source recordings appear ingested at HTTP/UI intake while stalled transcriptions or missing publishes silently accumulate unbuilt.",
+        "acceptable_interrupts": ["gate_hold", "human_cancel"],
+        "dialogue_prompt": "When operational runs leave open pairs or excessive grey wait, ask whether upstream storage/transcription starved the promise or an intentional editorial hold occurred.",
+        "owner_role": "platform-operator"
+      },
       "sources": [
         {
           "repo": "just3ws/media-pipeline",
