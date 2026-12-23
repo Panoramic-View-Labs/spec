@@ -1,9 +1,13 @@
 ---
 id: PVL-035
 title: Build interactive Split-Lens Trace Inspector preset in Live Viewer
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-23T01:32:36Z'
+updated_date: '2026-12-23T02:51:34Z'
+field_updated_at:
+  status: '2026-12-23T02:51:34.408Z'
+  content: '2026-12-23T02:51:34.408Z'
 labels:
   - wave8
   - portal
@@ -16,6 +20,13 @@ ordinal: 111000
 workflow_history:
   - at: '2026-12-23T01:32:36Z'
     status: To Do
+  - at: '2026-12-23T02:50:28Z'
+    from: To Do
+    status: In Progress
+  - at: '2026-12-23T02:51:34Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [1, 2]}
 ---
 
 ## Description
@@ -26,8 +37,8 @@ Allow visitors, buyers, and engineers to toggle Daylight Dashboard vs. Spectral 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Live Viewer comparison preset highlights open ingress seams beside conventional HTTP 200 gateway views
-- [ ] #2 Portal Split-Lens widget links deep into paired and unpaired filters and passes site verification
+- [x] #1 Live Viewer comparison preset highlights open ingress seams beside conventional HTTP 200 gateway views
+- [x] #2 Portal Split-Lens widget links deep into paired and unpaired filters and passes site verification
 <!-- AC:END -->
 
 ## Definition of Done

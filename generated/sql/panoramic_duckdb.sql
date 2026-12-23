@@ -158,3 +158,17 @@ SELECT
 FROM panoramic_observations o
 WHERE o.outcome != 'ok' OR o.boundary_role IN ('error', 'interrupt') OR o.exception_type IS NOT NULL
 GROUP BY 1, 2, 3, 4, 5, 6;
+
+CREATE OR REPLACE VIEW v_proof_lab_funnel AS
+SELECT
+  o.workflow_id,
+  o.flow_id,
+  o.cohort,
+  o.checkpoint_id,
+  COUNT(*) AS total_observations,
+  COUNT(DISTINCT o.run_id) AS unique_runs,
+  COUNT(*) FILTER (WHERE o.boundary_role = 'ingress') AS ingress_count,
+  COUNT(*) FILTER (WHERE o.boundary_role IN ('egress', 'error', 'interrupt')) AS resolved_count,
+  QUANTILE_CONT(o.duration_ms, 0.50) AS p50_duration_ms
+FROM panoramic_observations o
+GROUP BY 1, 2, 3, 4;

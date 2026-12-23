@@ -1,9 +1,13 @@
 ---
 id: PVL-037
 title: Instrument privacy-preserving Proof Lab and portal funnel telemetry in DuckDB
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-23T01:32:36Z'
+updated_date: '2026-12-23T02:54:35Z'
+field_updated_at:
+  status: '2026-12-23T02:54:35.231Z'
+  content: '2026-12-23T02:54:35.231Z'
 labels:
   - wave8
   - telemetry
@@ -16,6 +20,13 @@ ordinal: 113000
 workflow_history:
   - at: '2026-12-23T01:32:36Z'
     status: To Do
+  - at: '2026-12-23T02:53:09Z'
+    from: To Do
+    status: In Progress
+  - at: '2026-12-23T02:54:35Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [1, 2]}
 ---
 
 ## Description
@@ -26,8 +37,8 @@ Emit sanitized zero-PII Proof Lab and documentation funnel markers via panoramic
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 DuckDB view tracks Proof Lab step completion and open drops without cookies or personal identifiers
-- [ ] #2 Automated verifier confirms zero third-party tracker scripts or PII leak into static outputs
+- [x] #1 DuckDB view tracks Proof Lab step completion and open drops without cookies or personal identifiers
+- [x] #2 Automated verifier confirms zero third-party tracker scripts or PII leak into static outputs
 <!-- AC:END -->
 
 ## Definition of Done

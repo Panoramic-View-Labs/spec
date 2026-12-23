@@ -140,6 +140,10 @@ def main() -> int:
     if skills.returncode != 0:
         errors.append("canonical skills check failed")
 
+    eco = subprocess.run([sys.executable, str(ROOT / "scripts" / "verify_ecosystem.py")], check=False)
+    if eco.returncode != 0:
+        errors.append("ecosystem sync verification failed")
+
     if errors:
         for err in errors:
             print(f"FAIL: {err}", file=sys.stderr)

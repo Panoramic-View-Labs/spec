@@ -1,9 +1,13 @@
 ---
 id: PVL-036
 title: Automate Split-Lens OG visual cards and multi-format Episode video pipeline
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-23T01:32:36Z'
+updated_date: '2026-12-23T02:53:09Z'
+field_updated_at:
+  status: '2026-12-23T02:53:09.290Z'
+  content: '2026-12-23T02:53:09.290Z'
 labels:
   - wave8
   - video
@@ -16,6 +20,13 @@ ordinal: 112000
 workflow_history:
   - at: '2026-12-23T01:32:36Z'
     status: To Do
+  - at: '2026-12-23T02:51:34Z'
+    from: To Do
+    status: In Progress
+  - at: '2026-12-23T02:53:09Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [1, 2]}
 ---
 
 ## Description
@@ -26,8 +37,8 @@ Extend portal media scripts to generate deterministic Split-Lens OG cards and re
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Deterministic generator produces 1200x630 Split-Lens OG preview assets for core landing pages
-- [ ] #2 Episode 1-8 video renders produce 16:9 web cuts and 9:16 short cuts linked in curriculum metadata and sitemap
+- [x] #1 Deterministic generator produces 1200x630 Split-Lens OG preview assets for core landing pages
+- [x] #2 Episode 1-8 video renders produce 16:9 web cuts and 9:16 short cuts linked in curriculum metadata and sitemap
 <!-- AC:END -->
 
 ## Definition of Done

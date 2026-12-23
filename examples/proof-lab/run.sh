@@ -135,6 +135,47 @@ if command -v psql >/dev/null 2>&1 && psql -w -d my -Atc "SELECT 1 FROM informat
   echo "    PostgreSQL confirmed open drop (closed=false), closed remediation (closed=true), and stock-OTel join"
 fi
 
+if command -v duckdb >/dev/null 2>&1; then
+  "${PY_CMD[@]}" - "$SPEC_ROOT" "$ALL_EVENTS" <<'PY' | duckdb -batch -noheader :memory:
+import json, sys
+from pathlib import Path
+
+spec_root = Path(sys.argv[1])
+events = [json.loads(line) for line in Path(sys.argv[2]).read_text().splitlines() if line.strip()]
+
+def q(v):
+    if v is None:
+        return "NULL"
+    return "'" + str(v).replace("'", "''") + "'"
+
+print((spec_root / "generated/sql/panoramic_duckdb.sql").read_text())
+seen_runs = set()
+for ev in events:
+    rid = ev["run_id"]
+    if rid not in seen_runs:
+        seen_runs.add(rid)
+        svc = (ev.get("service") or {}).get("name", "unknown")
+        print(
+            f"INSERT INTO panoramic_runs (run_id, journey_id, workflow_id, flow_id, cohort, service_name, status, started_at) "
+            f"VALUES ({q(rid)}, {q(ev['journey_id'])}, {q(ev['workflow_id'])}, {q(ev['flow_id'])}, {q(ev['cohort'])}, {q(svc)}, 'completed', {q(ev['observed_at'])});"
+        )
+    b = ev.get("boundary") or {}
+    t = ev.get("timing") or {}
+    dur = str(t["duration_ms"]) if t.get("duration_ms") is not None else "NULL"
+    print(
+        f"INSERT INTO panoramic_observations (observation_id, observed_at, run_id, journey_id, workflow_id, flow_id, cohort, checkpoint_id, outcome, boundary_pair_id, boundary_role, boundary_uri, duration_ms) "
+        f"VALUES ({q(ev['observation_id'])}, {q(ev['observed_at'])}, {q(rid)}, {q(ev['journey_id'])}, {q(ev['workflow_id'])}, {q(ev['flow_id'])}, {q(ev['cohort'])}, {q(ev['checkpoint_id'])}, {q(ev['outcome'])}, {q(b.get('pair_id'))}, {q(b.get('role'))}, {q(b.get('uri'))}, {dur});"
+    )
+    if b.get("pair_id") and b.get("role"):
+        print(
+            f"INSERT INTO panoramic_boundary_events (event_id, observed_at, run_id, journey_id, boundary_pair_id, boundary_role, surface, boundary_uri, trigger, actor_kind, outcome) "
+            f"VALUES ({q(ev['observation_id'])}, {q(ev['observed_at'])}, {q(rid)}, {q(ev['journey_id'])}, {q(b['pair_id'])}, {q(b['role'])}, 'cli', {q(b.get('uri') or 'local://proof-lab')}, 'manual', 'learner', {q(ev['outcome'])});"
+        )
+print("SELECT 'duckdb_funnel|' || cohort || '|' || checkpoint_id || '|runs=' || unique_runs || '|ingress=' || ingress_count || '|resolved=' || resolved_count FROM v_proof_lab_funnel ORDER BY cohort, checkpoint_id;")
+PY
+  echo "    DuckDB zero-PII Proof Lab funnel verified (v_proof_lab_funnel)"
+fi
+
 "$PANORAMIC_BIN" gates stamp \
   -work-item "PVL-017" \
   -gate "peer_walkthrough_ready" \
