@@ -1,0 +1,17 @@
+{
+  "name": "panoramic-view",
+  "version": "0.1.0",
+  "description": "Panoramic View Labs (PVL / Pavel) workflow sensemaking, OpenTelemetry seam mapping, and system-cartography skills.",
+  "author": {
+    "name": "Mike Hall",
+    "email": "mike@just3ws.com",
+    "url": "https://panoramicviewlabs.github.io/"
+  },
+  "homepage": "https://panoramicviewlabs.github.io/",
+  "repository": "https://github.com/panoramicviewlabs/spec",
+  "license": "Apache-2.0",
+  "skills": [
+    "./.agents/skills/panoramic-view",
+    "./.agents/skills/system-cartography"
+  ]
+}

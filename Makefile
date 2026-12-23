@@ -1,6 +1,6 @@
 PYTHON ?= $(shell if command -v uv >/dev/null 2>&1; then echo "uv run --quiet python"; else echo "python3"; fi)
 
-.PHONY: generate validate check showcase proof-lab verify-cookbook release
+.PHONY: generate validate check showcase proof-lab verify-cookbook livestream release
 
 generate:
 	$(PYTHON) scripts/generate.py
@@ -16,6 +16,9 @@ proof-lab:
 
 verify-cookbook:
 	bash examples/zero-sdk/verify.sh
+
+livestream:
+	bash examples/livestream-rewatch/run.sh --all
 
 release: validate
 	$(PYTHON) scripts/package_release.py

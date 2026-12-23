@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "panoramicviewlabs",
+  "description": "Official agent skills from Panoramic View Labs: Pavel workflow sensemaking, 1:1 causal boundary calibration, and system-cartography mapping.",
+  "owner": {
+    "name": "Mike Hall",
+    "email": "mike@just3ws.com",
+    "url": "https://panoramicviewlabs.github.io/"
+  },
+  "plugins": [
+    {
+      "name": "panoramic-view",
+      "description": "Operate the Pavel specialist role across harnesses, calibrate operational vs. control cohorts, and derive 1:1 ingress/egress/interrupt boundary seams.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.agents/skills/panoramic-view",
+        "./.agents/skills/system-cartography"
+      ]
+    }
+  ]
+}

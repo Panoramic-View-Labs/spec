@@ -1,8 +1,14 @@
 ---
 name: system-cartography
 description: Map, visualize, and audit a system's architectural topology, relational graph, database consistency, and bounded contexts using ERDs, model annotations, Groma C4 maps, Graphify call graphs, Graphviz, and Mermaid/D2.
+license: Apache-2.0
+compatibility: Works with Antigravity, Claude Code, OpenAI Codex CLI, Gemini CLI, Oh-My-Pi, Groma, Graphify, and D2.
 metadata:
-  version: 1.0.0
+  author: Mike Hall <mike@just3ws.com>
+  version: "1.0.0"
+  repository: https://github.com/panoramicviewlabs/spec
+  homepage: https://panoramicviewlabs.github.io/system-as-machine/
+  tags: system-cartography,architecture,erd,d2,groma,graphify,postgresql
 ---
 
 # System Cartography & Schema Topology
