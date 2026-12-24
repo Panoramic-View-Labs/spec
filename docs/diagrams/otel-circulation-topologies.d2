@@ -1,0 +1,48 @@
+direction: down
+
+parity: "1. Conceptual Parity Spine: OTel Primitives -> Panoramic View -> Higher System Abstractions" {
+  style.fill: "#16161d"
+  style.stroke: "#7fb4ca"
+
+  tp: "W3C traceparent / tracestate\n<-> correlation_id + boundary.pair_id + cohort\n-> Conway's Law & DDD Context Map (anti-Hyrum treaty)" {
+    style.fill: "#182423"
+    style.stroke: "#7fb4ca"
+  }
+  tr: "OTel trace (trace_id)\n<-> journey_id + workflow_id + flow_id\n-> Bounded Domain Flow & Little's Law (L = lambda * W)" {
+    style.fill: "#182423"
+    style.stroke: "#7e9cd8"
+  }
+  sp: "OTel span / parent_span_id\n<-> run_id / parent_run_id + checkpoint_id\n-> Recursive Span Composition & Gall's Law Ladder" {
+    style.fill: "#182423"
+    style.stroke: "#98bb6c"
+  }
+  at: "OTel span.attributes / Events\n<-> boundary.role + outcome + timing + narrative_ref\n-> Ashby Requisite Variety, Chesterton's Fence & Pavel Diff" {
+    style.fill: "#182423"
+    style.stroke: "#e6c384"
+  }
+
+  tp -> tr -> sp -> at
+}
+
+loop: "2. Real-World OpenTelemetry Four-Pillar Circulation Loop" {
+  style.fill: "#1f1f28"
+  style.stroke: "#957fb8"
+
+  p1: "Pillar 1: W3C Propagation\nAudit gateways & queues so traceparent\nand cohort cross boundaries intact" {
+    style.stroke: "#7fb4ca"
+  }
+  p2: "Pillar 2: Collector-Edge Scrubbing\nTeam Topologies Platform (X-as-a-Service)\n+ phi-patterns.yaml Chesterton Fence" {
+    style.stroke: "#98bb6c"
+  }
+  p3: "Pillar 3: High-Cardinality Spans\nchannel, step, state.from->to, boundary.role\nRestore Requisite Variety & pinpoint WIP" {
+    style.stroke: "#e6c384"
+  }
+  p4: "Pillar 4: Catalyst -> Geekfest -> SRE\nGall's Law proof -> Working Group facilitation\n-> Second-Order Cybernetic handoff & Pavel" {
+    style.stroke: "#957fb8"
+  }
+
+  p1 -> p2 -> p3 -> p4
+  p4 -> p1: "Reshapes bounded seams &\nteam cognitive load"
+}
+
+parity.at -> loop.p1: "Operationalizes higher-order contracts inside live telemetry"
