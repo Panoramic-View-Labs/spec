@@ -47,7 +47,7 @@ Record from those graphs and the underlying `file:line` slices:
 
 ### Step 3: Reconcile the Three Accounts + Narrative Tension (Find the Delta)
 Place three accounts side by side with the process's **stated narrative** (`panoramic.catalog.v1` `narrative` block or `panoramic.narrative.ref`):
-1. **Stated narrative (`stated_purpose`, `promise`, `consequence_if_broken`, `acceptable_interrupts`)**: Why this process exists for the human/business and what end-state it claims to guarantee.
+1. **Stated narrative (`stated_purpose`, `promise`, `assumptions`, `non_goals`, `consequence_if_broken`, `acceptable_interrupts`)**: Why this process exists for the human/business, what goals and external assumptions it depends on, and what end-state it claims to guarantee (composed cleanly via `composes` / `parent_asset_id` just like trace -> span -> child span).
 2. **Implemented domain model** (from `file:line` source and DB schema).
 3. **Observed runtime behavior** (from OTLP traces, logs, `panoramic.v_boundary_pairs`, or SQL tables).
 
