@@ -3,9 +3,10 @@ id: PVL-028
 title: >-
   Dogfood Wave 5-6 causal, sweeper, tail-sampling, and drift diff across core
   apps
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-22T22:28:31Z'
+updated_date: '2026-12-24T02:18:00Z'
 labels:
   - wave6
   - showcase
@@ -18,6 +19,9 @@ ordinal: 105000
 workflow_history:
   - at: '2026-12-22T22:28:31Z'
     status: To Do
+  - at: '2026-12-24T02:18:00Z'
+    from: To Do
+    status: Done
 ---
 
 ## Description
