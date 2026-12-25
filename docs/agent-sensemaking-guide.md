@@ -161,3 +161,17 @@ When an agent completes a sensemaking pass with the human, follow this concrete 
    - File missing observability hooks or cross-repo blockers with `zdots-issue --type request|friction --reporter <agent>`.
    - Record verified architectural mappings via `zdots-ctx add-lesson` / `add-methodology` and review `zdots-ctx recommend` (`ctx_recommendations` in `ctx-mcp`) so future agents across `agy`, `codex`, `claude`, `gm`, and `zomp` inherit the refined map.
    - Summarize active open candidates and next verification commands in `~/.config/adots/handoffs/YYYY-MM-DD.md`.
+
+---
+
+## 7. Practical Order for Reliable Agent Environments
+
+Grounded in [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g) and Panoramic View's three truth accounts, strengthen the deterministic environment around agents before widening autonomy:
+
+1. **Clarify the system and the question:** Compare the intended workflow against implemented code and observed runtime behavior before instrumenting; never assume the initial problem framing is right.
+2. **Turn repeated corrections into checks:** Prefer a test, lint rule, schema, or seam contract with remediation guidance over another markdown instruction agents must remember.
+3. **Treat model critique as review input:** A second model family can expose gaps, but agreement is not evidence; validate findings against source, contracts, traces, tests, and proofs.
+4. **Inspect artifacts and runtime behavior:** Ground reviews in screenshots, trace waterfalls, cohort baselines (`control` vs. `operational`), and explicit gate dispositions (`held`, `deferred`, `rejected`, `failed`, `NO DATA`).
+5. **Automate in layers:** Harden the inner loop first; expand automation only as failure modes stay observable and manageable, keeping human judgment at one-way-door decisions.
+
+*Qualification:* Secondary exploration prompts (such as adversarial "hostile judge" framing or ambitious hypotheticals) are exploration aids, not primary evidence or prescribed method. Map the gap, make the relevant behavior checkable, inspect observed evidence, then widen trust.
