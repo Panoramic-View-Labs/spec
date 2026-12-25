@@ -164,14 +164,19 @@ When an agent completes a sensemaking pass with the human, follow this concrete 
 
 ---
 
-## 7. Practical Order for Reliable Agent Environments
+## 7. Evidence-Gated Work Loop for Reliable Agent Environments
 
-Grounded in [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g) and Panoramic View's three truth accounts, strengthen the deterministic environment around agents before widening autonomy:
+Grounded in [All Code Is Slop (Except Mine)](https://www.youtube.com/watch?v=O_zcc6Xl12g) and Panoramic View's three truth accounts, treat agent trust as an **evidence-gated cycle** rather than a ladder where confidence rises automatically just because steps finished:
 
-1. **Clarify the system and the question:** Compare the intended workflow against implemented code and observed runtime behavior before instrumenting; never assume the initial problem framing is right.
-2. **Turn repeated corrections into checks:** Prefer a test, lint rule, schema, or seam contract with remediation guidance over another markdown instruction agents must remember.
-3. **Treat model critique as review input:** A second model family can expose gaps, but agreement is not evidence; validate findings against source, contracts, traces, tests, and proofs.
-4. **Inspect artifacts and runtime behavior:** Ground reviews in screenshots, trace waterfalls, cohort baselines (`control` vs. `operational`), and explicit gate dispositions (`held`, `deferred`, `rejected`, `failed`, `NO DATA`).
-5. **Automate in layers:** Harden the inner loop first; expand automation only as failure modes stay observable and manageable, keeping human judgment at one-way-door decisions.
+![Evidence-Gated Work Loop](docs/diagrams/svg/evidence-gated-work-loop.svg)
 
-*Qualification:* Secondary exploration prompts (such as adversarial "hostile judge" framing or ambitious hypotheticals) are exploration aids, not primary evidence or prescribed method. Map the gap, make the relevant behavior checkable, inspect observed evidence, then widen trust.
+1. **Frame:** Clarify what the actor is trying to do and question what might be the wrong framing before instrumenting; compare intended workflow with implementation and runtime reality.
+2. **Map:** Connect intended paths to implemented seams (or breadcrumbs, section anchors, related work, and return paths on reader surfaces).
+3. **Check:** Turn repeated corrections into schemas, tests, lint rules with clear fix guidance, or explicit boundaries rather than prose rules agents must remember.
+4. **Observe:** Inspect screenshots, layout reflow/overflow checks, trace waterfalls (`control` vs. `operational`), test results, and rich gate dispositions (`held`, `deferred`, `rejected`, `failed`, `NO DATA`).
+5. **Evidence Gate -> Widen, Judge, or Revise:**
+   - **Yes, within scope:** Widen automation only across checked, observable paths; any newly exposed failure loops back into **Revise the map or check**.
+   - **Unclear or consequential:** Route to **Human judgment** for ambiguity and one-way-door decisions.
+   - **No:** Explicitly revise the map, contract, or check and re-enter at **Map**.
+
+*Discipline:* Treat cross-model critiques and derivative exploration prompts as leads to investigate, never as evidence. Map the gap, make the behavior checkable, inspect observed artifacts, then widen trust.

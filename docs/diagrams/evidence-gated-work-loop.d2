@@ -1,0 +1,52 @@
+direction: right
+
+frame: "1 · Frame\nWhat is the actor trying to do?\nWhat might be the wrong question?" {
+  style.fill: "#182423"
+  style.stroke: "#7fb4ca"
+}
+
+map: "2 · Map\nIntended path <-> implemented path" {
+  style.fill: "#182423"
+  style.stroke: "#7fb4ca"
+}
+
+check: "3 · Check\nTurn recurring corrections into\ntests, rules, schemas, or boundaries" {
+  style.fill: "#182423"
+  style.stroke: "#7fb4ca"
+}
+
+observe: "4 · Observe\nScreenshots · runtime traces\ntest results · cohort baselines" {
+  style.fill: "#182423"
+  style.stroke: "#7fb4ca"
+}
+
+gate: "Evidence supports\nthe expected behavior?" {
+  shape: diamond
+  style.fill: "#261f16"
+  style.stroke: "#e6c384"
+}
+
+widen: "5 · Widen Automation\nExpand checked, observable scope" {
+  style.fill: "#19261d"
+  style.stroke: "#98bb6c"
+}
+
+human: "Human Judgment\nAmbiguity & one-way-door\nconsequential choices" {
+  style.fill: "#1f1a2c"
+  style.stroke: "#957fb8"
+}
+
+revise: "Revise Map or Check\nUpdate boundaries, assumptions,\nor assertions when miss exposed" {
+  style.fill: "#261b20"
+  style.stroke: "#e46876"
+}
+
+frame -> map -> check -> observe -> gate
+gate -> widen: "Yes, within scope"
+gate -> human: "Unclear or consequential"
+gate -> revise: "No"
+human -> gate: "Scope decision"
+revise -> map: "Re-map seam"
+widen -> revise: "New failures become visible" {
+  style.stroke-dash: 4
+}
