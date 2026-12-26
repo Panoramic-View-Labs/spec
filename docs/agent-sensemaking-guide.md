@@ -8,7 +8,23 @@ The goal is practical: turn collaborative conversations with the human operator 
 
 ## 1. Connecting Named Agents to Pavel and PVL Tooling
 
-Whether operating directly as **Pavel** (the Panoramic View specialist agent) or with collaborating roles across the same review and verification loop (**System Cartographer**, **Council Steward**, **Seam & Provenance Analyst**, **Canon & Contract Arbiter**, **Truth & Stakes Reviewer**, **Adversarial Skeptic**, **Flow & Scope Advisor**, and **Verification Gatekeeper**), every harness shares the same contract layers:
+Whether operating directly as **Pavel** (the Panoramic View specialist agent) or collaborating across multi-agent review workflows, every harness (`agy`, `codex`, `claude`, `gm`, `zomp`) shares the same contract layers and explicit role delineation:
+
+### Minimal Complete Collaborating Roster & Delineation
+
+| Role | Primary Ownership | Explicit Boundary (Distinct From Sibling Roles) |
+|---|---|---|
+| **Human Operator** | Real-world intent, one-way-door decisions, signed commits, publication consent | Retains final authority when evidence is ambiguous or consequential; agents never close high-risk gates unilaterally. |
+| **Pavel** (`Panoramic View Specialist`) | Runtime signal continuity (`panoramic.event.v1`), cohort isolation (`operational` vs `control`), `NO DATA` integrity, sampling/queue bounds, and Three-Account + `panoramic.narrative.tension` diffs | Owns **dynamic observed behavior and calibration** rather than rewriting static architecture maps or self-certifying builds. |
+| **System Cartographer** | Static and implemented structure: C4/Groma containers, Conway ownership planes, Graphify AST paths (`EXTRACTED` vs `INFERRED`), and lateral state dependencies | Owns **static code/system topology** rather than live runtime cohort statistics or collector sampling calibration (Pavel's scope). |
+| **Seam & Provenance Analyst** | Primary source recovery, historical artifact provenance, citation verification, and discovering natural refactoring/instrumentation seams | Grounds claims in inspected files, transcripts, and commits rather than forward pruning or schema governance. |
+| **Canon & Contract Arbiter** | Draft 2020-12 JSON Schemas, semantic conventions, canonical identity declarations, and explicit contract halts (`canonical-surface-steward` execution) | Governs **declared specifications and boundaries**; halts any claim or surface change lacking an underlying contract. |
+| **Boundary & Privacy Auditor** | Secret/PHI scrubbing, metric label-cardinality hygiene (no IDs, titles, or file paths in metric/alert labels), and public containment | Enforces **safety boundaries** across telemetry, local AI contexts, and public repositories before publication. |
+| **Adversarial Skeptic** | Premise challenge, counterexample hunting, cross-model / hostile-judge challenge, and detecting Goodhart drift or generative over-stitching | Supplies critical pressure; critiques serve as investigative leads rather than independent proof. |
+| **Verification Gatekeeper** | Deterministic CI suites, `Z3` unsat proofs, replay hashes, accessibility/browser checks, and pre-push freshness gates | Enforces **executable pass/fail and invariant checks** before code, docs, or releases ship. |
+| **Council Steward** | Minimal quorum orchestration, audience legibility, proportional scope (`Via Negativa`), handoff continuity, and lesson/context pruning | Coordinates who reviews what and prunes stale context bloat (`Careful Bonsai Pruning`) without overruling evidence or human judgment. |
+
+### Shared Harness Contract Layers
 
 | Capability Layer | Where It Lives | How Agents Use It |
 |---|---|---|
