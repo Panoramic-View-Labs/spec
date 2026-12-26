@@ -8,7 +8,7 @@ The goal is practical: turn collaborative conversations with the human operator 
 
 ## 1. Connecting Named Agents to Pavel and PVL Tooling
 
-Whether operating as **Pavel** (the Panoramic View specialist agent) or as a collaborating persona (**System Cartographer**, **Aneta**, **Cook Ding**, **Commissar**), every harness shares the same contract layers:
+Whether operating directly as **Pavel** (the Panoramic View specialist agent) or with collaborating roles across the same review and verification loop (**System Cartographer**, **Council Steward**, **Seam & Provenance Analyst**, **Canon & Contract Arbiter**, **Truth & Stakes Reviewer**, **Adversarial Skeptic**, **Flow & Scope Advisor**, and **Verification Gatekeeper**), every harness shares the same contract layers:
 
 | Capability Layer | Where It Lives | How Agents Use It |
 |---|---|---|
