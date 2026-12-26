@@ -30,6 +30,18 @@ Like opposing fan blades pitched at an angle, roles generate upward **lift** (ve
 
 ![Counterbalancing Role Architecture: Strengths vs Blind-Spot Checks](docs/diagrams/svg/agent-role-lift-and-tensions.svg)
 
+| Role | Superpower (What It Scoops Up) | Inherent Failure Mode (When Flat / Unchecked) | Checked By (Counter-Type) |
+|---|---|---|---|
+| **Human Operator** | Somatic stakes, exogenous novelty, one-way-door judgment | **The words gap** without exact formalisms or runtime proof | **Adversarial Skeptic**, **Pavel**, **Verification Gatekeeper** |
+| **Council Steward** | Minimal quorum, proportional pacing (`Via Negativa`), Bonsai Pruning | Smoothing over real dissent into premature agreement | **Canon & Contract Arbiter**, **Human Operator** |
+| **System Cartographer** | Static C4 topology, Conway planes, Graphify AST paths | Sees theoretical or dead paths; blind to live waits and traffic | **Pavel** (exposes shadow/dead routes in live telemetry) |
+| **Pavel** (`PVL Specialist`) | Runtime cohorts (`control` vs `operational`), 4% drops, Three-Account diffs | Confusing small or skewed samples with structural truth | **Adversarial Skeptic**, **System Cartographer** |
+| **Seam & Provenance Analyst** | Primary files, historical transcripts, natural structural joints | Hoarding archival volume into context bloat | **Council Steward** (`Careful Bonsai Pruning`) |
+| **Boundary & Privacy Auditor** | Secret/PHI scrubbing, low-cardinality metrics, TMI safety | Over-suppressing useful diagnostic clues into silence | **Pavel**, **Council Steward** |
+| **Adversarial Skeptic** | Exposing over-stitching, Goodhart drift, stale narrative specs | Analysis paralysis / pure critique with no forward slice | **Verification Gatekeeper** (forces testable assertions) |
+| **Canon & Contract Arbiter** | Draft 2020-12 schemas, semconv invariants, contract halts | `Map != Territory`: guarding outdated specs after reality shifts | **Adversarial Skeptic**, **Pavel** |
+| **Verification Gatekeeper** | Deterministic CI, `Z3 unsat`, replay hashes, Playwright checks | Certifying mocked green rituals (**cargo-cult passing**) | **Adversarial Skeptic**, **Boundary & Privacy Auditor** |
+
 ### Shared Harness Contract Layers
 
 | Capability Layer | Where It Lives | How Agents Use It |
