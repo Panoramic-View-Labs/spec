@@ -40,8 +40,8 @@ Running the full sensemaking loop on `ccs` validated core strengths while exposi
 | **`code_location` hotspot attribution** | Both runtime `HTTP 500` errors lived inside `.haml` templates (`printable.html.haml:1` chained bang mutator returning `nil`; `submissions/index.html.haml:4` unguarded `current_user.id`) with stack traces sitting cleanly in the log. | **Shipped (`PVL-039`)** |
 | **Interactive TUI bootstrap (`groma init`)** | Blocked indefinitely on scanner selection prompts (`@groma/scanner-*`), stalling headless agent recovery. | **Bypassed (`catalog-export` fallback); evolve pre-flight** |
 | **AST-only extraction scope (`Graphify`)** | Skipped `169/411` files (`.haml`, `.feature`, `.yml`) and emitted `0` AST symbols on `72` declarative Ruby DSL files (`config/routes.rb`, `app/admin/*.rb`), masking the exact files where HTTP entrypoints and `500` crashes lived. | **Queued (`PVL-041`)** |
-| **Pre-flight & idiom hazards** | Missed `Feature#before_save :format_name` no-op mutation, commented Cucumber specs across all `4` feature files, leftover `ruby-debug`/`raise TODO`, and `:5432` host Postgres collisions until manual inspection. | **Queued (`PVL-042`)** |
-| **Spec-vs-Traffic parity** | Static vs. single-log diff leaves unexercised branches ambiguous between "obsolete code" and "missing test coverage" until `cohort=control` (specs) and `cohort=operational` (traffic) run side by side. | **Queued (`PVL-043`)** |
+| **Pre-flight & idiom hazards** | Missed `Feature#before_save :format_name` no-op mutation, commented Cucumber specs across all `4` feature files, leftover `ruby-debug`/`raise TODO`, and `:5432` host Postgres collisions until manual inspection. | **Shipped (`PVL-042`: `panoramic audit`)** |
+| **Spec-vs-Traffic parity** | Static vs. single-log diff leaves unexercised branches ambiguous between "obsolete code" and "missing test coverage" until `cohort=control` (specs) and `cohort=operational` (traffic) run side by side. | **`-compare` built (`PVL-043` In Progress; live container specs blocked on Colima)** |
 
 ---
 

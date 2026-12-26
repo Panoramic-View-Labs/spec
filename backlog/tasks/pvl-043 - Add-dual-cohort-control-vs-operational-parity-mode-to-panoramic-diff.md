@@ -1,10 +1,10 @@
 ---
 id: PVL-043
 title: Add dual-cohort control vs operational parity mode to panoramic diff
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-26T08:04:00Z'
-updated_date: '2026-12-26T08:04:00Z'
+updated_date: '2026-12-26T08:12:00Z'
 labels:
   - wave9
   - runner
@@ -25,6 +25,6 @@ Compare `cohort=control` spec execution streams (e.g. `ActiveSupport::Notificati
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `panoramic diff -compare control:operational` highlights live paths with zero spec coverage separately from unexercised catalog nodes
+- [x] #1 `panoramic diff -compare control:operational` highlights live paths with zero spec coverage separately from unexercised catalog nodes
 - [ ] #2 Verified on live `ccs-2025-12` spec + HTTP runs once Colima / Postgres port override is active
 <!-- AC:END -->
