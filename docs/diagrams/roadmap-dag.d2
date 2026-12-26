@@ -66,6 +66,14 @@ wave8: "Wave 8: Split-Lens Portal, Media & Ecosystem Sync" {
   pvl038: "PVL-038 [Done]\nWave DAG & ecosystem release sync across spec, portal, zdots"
 }
 
+wave9: "Wave 9: Cold-System Archaeology & Report Runners" {
+  pvl039: "PVL-039 [Done]\npanoramic diff: FaultHotspots + code_location hints"
+  pvl040: "PVL-040 [Done]\npanoramic log-project: zero-SDK Rails & CLF runner"
+  pvl041: "PVL-041 [To Do]\ncatalog-export: non-AST routes, DSL, view & spec sweepers"
+  pvl042: "PVL-042 [To Do]\nPre-flight oracle checks & legacy idiom hazard detectors"
+  pvl043: "PVL-043 [To Do]\npanoramic diff: dual-cohort control vs operational parity"
+}
+
 # Cross-wave DAG edges
 wave1.pvl001 -> wave2.pvl005
 wave1.pvl001 -> wave2.pvl006
@@ -135,3 +143,13 @@ wave8.pvl035 -> wave8.pvl037
 wave7.pvl034 -> wave8.pvl038
 wave8.pvl036 -> wave8.pvl038
 wave8.pvl037 -> wave8.pvl038
+
+wave6.pvl027 -> wave9.pvl039
+wave7.pvl030 -> wave9.pvl039
+wave9.pvl039 -> wave9.pvl040
+wave5.pvl026 -> wave9.pvl041
+wave9.pvl040 -> wave9.pvl041
+wave9.pvl040 -> wave9.pvl042
+wave9.pvl039 -> wave9.pvl043
+wave9.pvl041 -> wave9.pvl043
+wave9.pvl042 -> wave9.pvl043
