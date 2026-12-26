@@ -24,6 +24,12 @@ Whether operating directly as **Pavel** (the Panoramic View specialist agent) or
 | **Verification Gatekeeper** | Deterministic CI suites, `Z3` unsat proofs, replay hashes, accessibility/browser checks, and pre-push freshness gates | Enforces **executable pass/fail and invariant checks** before code, docs, or releases ship. |
 | **Council Steward** | Minimal quorum orchestration, audience legibility, proportional scope (`Via Negativa`), handoff continuity, and lesson/context pruning | Coordinates who reviews what and prunes stale context bloat (`Careful Bonsai Pruning`) without overruling evidence or human judgment. |
 
+### Counterbalancing Role Tension & Lift Map
+
+Like opposing fan blades pitched at an angle, roles generate upward **lift** (verified reality) only when each specialty's blind spot is actively checked by an adjacent role rather than flattening into unchecked agreement:
+
+![Counterbalancing Role Architecture: Strengths vs Blind-Spot Checks](docs/diagrams/svg/agent-role-lift-and-tensions.svg)
+
 ### Shared Harness Contract Layers
 
 | Capability Layer | Where It Lives | How Agents Use It |

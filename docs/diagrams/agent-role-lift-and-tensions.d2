@@ -1,0 +1,81 @@
+direction: right
+
+human: "Human Operator\n+ Intent & one-way doors\n- Blind spot: words gap" {
+  style.fill: "#261d2f"
+  style.stroke: "#c099ff"
+  style.font-size: 14
+}
+
+steward: "Council Steward\n+ Quorum & bonsai pruning\n- Blind spot: smooths dissent" {
+  style.fill: "#262016"
+  style.stroke: "#f4c868"
+  style.font-size: 14
+}
+
+provenance: "Seam & Provenance Analyst\n+ Primary history & joints\n- Blind spot: archival bloat" {
+  style.fill: "#1d2229"
+  style.stroke: "#8e9db4"
+  style.font-size: 14
+}
+
+cartographer: "System Cartographer\n+ Static C4 & AST paths\n- Blind spot: live waits & traffic" {
+  style.fill: "#16242b"
+  style.stroke: "#7fb4ca"
+  style.font-size: 14
+}
+
+pavel: "Pavel (PVL Specialist)\n+ Live cohorts & 4% drops\n- Blind spot: small-sample bias" {
+  style.fill: "#16282a"
+  style.stroke: "#8bbad1"
+  style.font-size: 14
+}
+
+boundary: "Boundary & Privacy Auditor\n+ PHI, PII & label hygiene\n- Blind spot: over-suppression" {
+  style.fill: "#281b28"
+  style.stroke: "#d27e99"
+  style.font-size: 14
+}
+
+skeptic: "Adversarial Skeptic\n+ Catches over-stitching & Goodhart\n- Blind spot: pure-critique stall" {
+  style.fill: "#2a1b22"
+  style.stroke: "#e46876"
+  style.font-size: 14
+}
+
+canon: "Canon & Contract Arbiter\n+ Schemas & semconv invariants\n- Blind spot: Map != Territory" {
+  style.fill: "#252019"
+  style.stroke: "#c98a5b"
+  style.font-size: 14
+}
+
+gatekeeper: "Verification Gatekeeper\n+ CI, Z3 proofs & replay hashes\n- Blind spot: mocked green tests" {
+  style.fill: "#19261d"
+  style.stroke: "#98bb6c"
+  style.font-size: 14
+}
+
+steward -> provenance: "Prunes bloat (Bonsai)"
+provenance -> cartographer: "Grounds static seams"
+cartographer -> pavel: "Maps candidate routes"
+pavel -> cartographer: "Exposes shadow / dead code" {
+  style.stroke-dash: 4
+}
+boundary -> pavel: "Scrubs PHI & cardinality"
+pavel -> boundary: "Flags blind suppression" {
+  style.stroke-dash: 4
+}
+pavel -> skeptic: "Feeds live deltas"
+skeptic -> pavel: "Checks sample bias" {
+  style.stroke-dash: 4
+}
+skeptic -> canon: "Exposes stale specs"
+provenance -> canon: "Supplies primary citations"
+canon -> gatekeeper: "Binds schemas & Z3 rules"
+skeptic -> gatekeeper: "Demands falsifiable test"
+gatekeeper -> skeptic: "Turns critique into assertion" {
+  style.stroke-dash: 4
+}
+gatekeeper -> human: "Verified pass/fail evidence"
+steward -> boundary: "Preserves legible signal"
+human -> steward: "One-way-door holds & release"
+human -> skeptic: "Injects exogenous stakes"
